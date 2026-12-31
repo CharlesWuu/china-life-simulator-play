@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f0df">
+<title>中国人生模拟器 · 如果人生可以重来</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f1e5;--ink:#183e37;--d:#1c5147;--red:#ae402a;--wash:#ece6d6;--border:#cdc6b1;--muted:#696c5e;--serif:"STZhongsong","Songti SC",SimSun,serif;color:var(--ink);font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:#f2eddf}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 23%,#fffaf0cc,transparent 72%),repeating-linear-gradient(92deg,#997c4704 0 1px,transparent 1px 4px)}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header,footer,.row,.spread,.nav,.logo,.primary,.minor,.pick,.line,.stats,.fieldbtn{display:flex;align-items:center;gap:10px}
+header,footer,.spread{justify-content:space-between}
+header{padding:19px 0 16px}
+button,input,select{font:inherit;line-height:1.5;color:inherit;border:0;border-radius:0;background:none;min-width:0}
+button{cursor:pointer;padding:0;transition:background .16s,color .16s,box-shadow .16s,transform .16s}
+button:disabled{cursor:not-allowed;opacity:.58}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d17035;outline-offset:3px}
+button:hover:not(:disabled){color:var(--red)}
+button:active:not(:disabled){transform:translateY(1px)}
+button svg{width:19px;height:19px;flex:none}
+.logo{font:700 21px var(--serif);letter-spacing:.14em;gap:9px}
+.logo svg{width:34px;height:34px;color:var(--red)}
+.nav{gap:24px}
+.nav button,footer button,.textlink{font-size:14px;display:inline-flex;align-items:center;gap:6px;font-weight:500}
+main{background:#fffcf4;border:1px solid #cfc7b4;border-radius:14px;overflow:hidden;box-shadow:0 6px 0 -3px #e6ddc9,0 16px 46px -28px #69552859}
+.poster{height:clamp(234px,26vw,311px);position:relative;isolation:isolate;background:#f7dfbb;overflow:hidden}
+.land{width:100%;height:100%;display:block;position:absolute;inset:0;z-index:-2}
+.cover{position:absolute;left:5%;top:45%;transform:translateY(-50%)}
+.cover small,.kicker,.over{font-size:13px;letter-spacing:.16em;font-weight:650;color:var(--red)}
+.cover small{display:flex;align-items:center;gap:12px}
+.cover small:before{content:"";width:29px;height:2px;background:currentColor}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);line-height:1.35}
+h1{font-size:clamp(38px,4.8vw,60px);letter-spacing:.055em;text-shadow:0 1px #fff8da;margin:7px 0 10px;font-weight:900;color:#163c32}
+.cover p{font:500 17px/1.7 var(--serif);color:#4e4f36;letter-spacing:.08em}
+.seal{font:700 15px var(--serif);display:inline-grid;vertical-align:middle;writing-mode:vertical-rl;padding:4px 2px;border:2px solid #af3d27;color:#af3d27;letter-spacing:2px;border-radius:4px;transform:rotate(6deg);margin-left:10px}
+.note{font-size:13px;color:var(--muted);line-height:1.6}
+.setup{padding:27px 4.5% 34px}
+h2{font-size:24px}
+.years{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:16px 0 14px}
+.year{border:1px solid var(--border);padding:12px 4px 14px;border-radius:8px;background:#faf6eb;position:relative;overflow:hidden}
+.year b{font:600 32px/1.3 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.year span{display:block;margin-top:3px;font-size:14px}
+.year.picked,.town.chosen{background:var(--d);color:#fff9e6;box-shadow:0 4px 10px #1c42341c;border-color:var(--d)}
+.year.picked:hover:not(:disabled),.town.chosen:hover:not(:disabled){color:white}
+.year.picked:after{content:"✓";position:absolute;top:-1px;right:-1px;padding:3px 4px 11px 14px;font-size:14px;line-height:1.1;background:#cc5c3b;color:white;font-weight:700;clip-path:polygon(0 0,100% 0,100% 100%)}
+.tease{font-size:15px;display:flex;align-items:baseline;gap:8px;min-height:25px;color:#5d5c48}
+.tease b{color:var(--red);font-family:var(--serif);flex:none}
+.setup .form{display:grid;grid-template-columns:1.14fr 1.35fr 1.05fr;align-items:end;gap:20px;border-top:1px dashed var(--border);margin-top:20px;padding-top:19px}
+.label{font-size:14px;font-weight:650;display:block;margin-bottom:7px}
+.field,.fieldbtn,.search,.picker select{width:100%;padding:0 14px;border:1px solid #c7c3ac;background:#fffef8;border-radius:7px;height:50px;display:flex;align-items:center;gap:10px}
+.field input{flex:1;width:110px;padding:0}
+.field input:focus{outline:none}
+.field:focus-within{border-color:var(--d)}
+.field button,.ico{display:grid;place-items:center;width:32px;height:32px}
+.fieldbtn span{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.primary,.minor{justify-content:center;min-height:49px;font-size:16px;font-weight:600;border-radius:7px;padding:10px 20px;letter-spacing:.04em}
+.primary{background:var(--red);color:#fff8e7;box-shadow:0 2px 0 #7d2817}
+.primary:hover:not(:disabled){background:#92321f;color:white}
+.minor{border:1px solid var(--border);background:#fffbf0}
+.minor:hover:not(:disabled),.year:not(.picked):hover,.town:not(.chosen):hover,.pick:hover:not(:disabled){border-color:#947c51;background:#f3ebd6;color:#70442b}
+.resume{margin-bottom:20px;padding:12px 18px;background:var(--d);color:#fff9e9;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left}
+.resume:hover:not(:disabled){background:#2f6051;color:white}
+.resume b{font-size:16px;flex:none}
+.resume span{font-size:14px}
+footer{padding:19px 2px 24px;font-size:13px;color:var(--muted)}
+.book{display:grid;grid-template-columns:33% 1fr;min-height:585px}
+aside{background:#f6f0df;display:flex;flex-direction:column;border-right:1px solid var(--border)}
+.portrait{position:relative;height:183px;isolation:isolate;overflow:hidden;background:#f4e9cf}
+.portrait .land{width:186%;left:auto;right:0}
+.who{padding:24px 27px}
+.who h2{font-size:27px;overflow-wrap:anywhere}
+.bio{font-size:14px;margin-top:5px;color:#5c614e}
+.stats{align-items:stretch;flex-direction:column;gap:14px;margin-top:22px}
+.stat{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-size:14px}
+.stat strong{font-size:16px;font-variant-numeric:tabular-nums}
+.track{height:6px;background:#e2dac3;overflow:hidden;border-radius:3px}
+.track i{height:100%;background:#618774;display:block;border-radius:3px}
+.stat.cash{display:flex;justify-content:space-between;padding:12px 0;border-block:1px solid var(--border)}
+.cash strong{font-size:23px;letter-spacing:-.02em;font-family:Georgia,serif}
+aside .bottom{margin-top:auto;padding:0 27px 26px}
+aside .bottom button{display:flex;width:100%;justify-content:space-between;border-top:1px dashed var(--border);padding-top:15px;align-items:center;font-size:14px}
+.page{padding:32px 6% 38px}
+.progress{display:flex;gap:4px;margin:13px 0 25px}
+.progress i{flex:1;height:4px;border-radius:2px;background:#e8e2d4}
+.progress .hit{background:#568174}
+.progress .now{background:#b8462f}
+.eyebrow{font-weight:600;font-size:14px;color:var(--red);letter-spacing:.06em}
+.eyebrow b{font-size:21px;font-family:Georgia,serif}
+.page h2{font:700 30px/1.4 var(--serif);letter-spacing:.03em;margin:10px 0}
+.bodytext{font-size:17px;line-height:1.9;letter-spacing:.02em;color:#34413a;white-space:pre-line;overflow-wrap:anywhere}
+.flash{padding:11px 15px;background:#f3efdf;border-radius:1px 6px 6px 1px;border-left:3px solid #b8a378;font:15px/1.7 var(--serif);margin-bottom:18px;color:#665235}
+.flash b{margin-right:10px}
+.choices{display:grid;gap:11px;margin-top:22px}
+.pick{padding:13px 17px;gap:14px;width:100%;border:1px solid #d5cebb;border-radius:8px;background:#fdfaf1;text-align:left;min-height:64px}
+.letter{font:italic 19px Georgia,serif;color:#7f7964;display:flex;align-items:center;justify-content:center;flex:none}
+.opt{flex:1;display:flex;flex-direction:column;gap:3px}
+.opt strong{font-size:16px;font-weight:600}
+.effects{font:13px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:#30735e;display:flex;flex-wrap:wrap;gap:2px 12px}
+.loss,.locked,.alert{color:var(--red)}
+.tail{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.outcome{background:repeating-linear-gradient(#f7f0df 0 33px,#e8dfc8 33px 34px);margin:24px 0;padding:26px 25px 23px;border-radius:4px;box-shadow:0 1px 3px #0001}
+.outcome p{font:18px/34px var(--serif)}
+.result .page{background:linear-gradient(5deg,#f8f3e7,transparent)}
+.result .primary{flex:1}
+dialog{width:min(580px,94%);max-height:90dvh;max-height:min(90dvh,865px);background:#fffcf4;color:var(--ink);border:1px solid var(--border);border-radius:14px;padding:0;box-shadow:0 24px 90px #1e261d40}
+dialog::backdrop{background:#142d27a6;backdrop-filter:blur(3px)}
+.dialogtop{padding:19px 24px 14px;border-bottom:1px solid var(--border);background:#fffcf4;position:sticky;top:0;z-index:2}
+.dialogbody{padding:21px 24px 25px}
+.dialogbody p{font-size:15px;color:#49544b;line-height:1.85;margin:5px 0 14px}
+.dialogbody h3{font-size:19px}
+.dialogbody a{color:#24534b}
+.picker{display:grid;grid-template-columns:1fr 130px;gap:10px}
+.picker>*{height:46px!important}
+.towns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0;max-height:44vh;min-height:124px;overflow:auto;align-content:start}
+.town{padding:8px 5px;border-radius:6px;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fbf8ef;font-size:15px;overflow-wrap:anywhere}
+.town small{font-size:12px;opacity:.75}
+.diary{border-left:2px solid #b5bea6;padding:0 0 19px 17px;margin-left:5px}
+.diary:last-child{padding-bottom:0}
+.diary p{margin-bottom:6px}
+.diary .textlink{color:var(--red);font-size:13px}
+.diary .note{font-size:13px}
+.dialogbody .minor,.dialogbody .primary{font-size:15px;padding:9px 13px;min-height:43px}
+dialog .row{flex-wrap:wrap}
+@media(max-width:850px){
+  .years{gap:7px}.year span{font-size:13px}.year b{font-size:27px}.setup .form{gap:12px}
+  .book{grid-template-columns:31% 1fr}.who,.page{padding:22px}.portrait{height:142px}
+  .bodytext{font-size:16px}.who h2{font-size:23px}.who{padding:18px}.cash strong{font-size:19px}
+  .cover p{font-size:15px}.cover{left:4%}
+}
+@media(max-width:700px){
+  header,main,footer{width:min(95%,580px)}header{padding:12px 3px}.nav{gap:14px}
+  .logo{font-size:18px;gap:5px;letter-spacing:.06em}.logo svg{width:28px;height:28px}
+  .nav button{font-size:13px;gap:4px}.nav button svg{width:16px}
+  .poster{height:clamp(190px,49vw,252px)}
+  .poster .land{left:auto;right:0;width:181%}
+  .poster:after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,#ffeac9fa,#ffedd2ed 36%,transparent 66%);z-index:-1}
+  .cover{top:44%;left:6%}.cover small{font-size:11px;letter-spacing:.1em;gap:6px}.cover small:before{width:18px}
+  h1{font-size:clamp(30px,8.6vw,43px);line-height:1.18;letter-spacing:.08em;margin:9px 0}
+  h1 .split{display:block}.seal{font-size:11px;margin-left:6px;padding:2px 1px}
+  .cover p{display:none}.setup{padding:20px 17px 23px}.setup h2{font-size:19px}
+  .years{grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+  .year{padding:7px 0 8px}.year b{font-size:25px}.year span{margin:0;font-size:12px}
+  .tease{font-size:13px;min-height:42px;line-height:1.6;gap:6px}
+  .setup .form{grid-template-columns:1fr 1.15fr;gap:12px;padding-top:13px;margin-top:13px}
+  .field,.fieldbtn{height:46px;padding:0 9px;gap:4px;font-size:15px}.field input{font-size:16px}
+  .setup .primary{grid-column:1/-1;width:100%;margin-top:4px}
+  footer,footer button{font-size:12px}footer{padding:16px 4px}
+  .resume{padding:11px;margin-bottom:15px}.resume span{font-size:12px}.resume b{font-size:14px}
+  .book{display:block;min-height:auto}.portrait,aside .bottom{display:none}aside{border-right:0;border-bottom:1px solid var(--border)}
+  .who{padding:13px 17px}.who h2{font:700 18px/1.4 var(--serif)}
+  .mobilebio{display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap}.who .bio{margin-top:0;font-size:13px}
+  .stats{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:6px;margin-top:9px}
+  .stat,.stat.cash{display:flex;gap:2px;align-items:flex-start;flex-direction:column;padding:0;font-size:12px;border:0}
+  .stat strong,.cash strong{font:600 15px/1.35 system-ui}.stat .track{display:none}
+  .page{padding:17px 17px 23px}.page h2{font-size:24px;margin-top:5px}.progress{margin:7px 0 15px;gap:2px}
+  .eyebrow{font-size:13px}.eyebrow b{font-size:18px}.flash{font-size:14px;margin-bottom:12px;padding:8px 11px}
+  .bodytext{line-height:1.76;letter-spacing:0}.pick{padding:10px 13px;gap:12px}.choices{margin-top:15px;gap:9px}
+  .pick strong{font-size:15px}.effects{font-size:12px;gap:1px 8px}.outcome{padding:24px 15px}.outcome p{font-size:17px}
+  .tail{margin-top:17px;gap:10px}.tail .primary,.tail .minor{padding:9px 14px;font-size:15px}
+  .dialogbody{padding:16px}.dialogtop{padding:14px 16px}.dialogtop h2{font-size:20px}.picker{grid-template-columns:1fr 100px}
+  .town{font-size:14px}.picker>*{padding:0 9px!important}.picker{gap:6px}
+}
+@media(max-width:380px){.nav{gap:9px}.setup .note{font-size:11px}.fieldbtn svg:first-child{display:none}.opt strong{font-size:14px}.cash strong{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.page,.cover,.resume{animation:lift .26s ease-out}@keyframes lift{from{opacity:.4;translate:0 4px}}}
+
+</style>
+</head>
+<body>
+<header><button class="logo" data-act="home" aria-label="返回封面"><svg viewBox="0 0 40 40" width="36" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="20" r="18"/><path d="M5 24q9-5 15 0t15 0M8 28q6-4 12 0t12 0M10 19h20m-17 0a7 7 0 0 1 14 0M20 6v3M10 9l3 3m17-3-3 3"/></svg>光阴来信</button><div class="nav" id="nav"></div></header>
+<main id="app"></main>
+<dialog id="panel" aria-labelledby="dialogTitle"></dialog>
+<footer><span id="foot"></span><button data-act="about">玩法与说明</button></footer>
+<template id="scene"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" class="land" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+<defs>
+<linearGradient id="sky" x1=".2" y1="0" x2=".25" y2="1">
+<stop stop-color="var(--sky,#eab590)"/><stop offset=".53" stop-color="#ffe3ac"/><stop offset="1" stop-color="#f7c590"/></linearGradient>
+<linearGradient id="mist"><stop stop-color="#f8e6c2" stop-opacity=".99"/><stop offset=".32" stop-color="#f8e6c2" stop-opacity=".93"/><stop offset=".55" stop-color="#fbeac5" stop-opacity="0"/></linearGradient>
+<linearGradient id="water" x1=".2" y1="0" x2=".23" y2="1"><stop stop-color="#ccbc93"/><stop offset="1" stop-color="#54827b"/></linearGradient>
+<pattern id="awning" width="20" height="12" patternUnits="userSpaceOnUse" patternTransform="skewX(-26)"><rect width="10" height="12" fill="#c7553d"/><rect x="10" width="10" height="12" fill="#f6d59e"/></pattern>
+<pattern id="roof" width="7" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-38)"><rect width="7" height="10" fill="#2a4640"/><rect width="3" height="10" fill="#456157"/></pattern>
+<filter id="grain"><feTurbulence baseFrequency=".46" numOctaves="3" seed="25" type="fractalNoise" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h1200v340H0z"/>
+<circle fill="#fff4c4" cx="769" cy="108" r="62"/>
+<path fill="#ffeed0" opacity=".58" d="M538 116q15-7 52-8 16-21 37-15 28-31 56 0 24-3 42 9l104 4-25 3-131 4ZM787 61q24-6 52-5 5-24 42-13 24-18 43 2l57 9zM52 58q55-7 101-6 32-46 79-13 54-15 95 8l167 10z"/>
+<path fill="#d89e74" d="M0 139l65 9 81-29 34 14 75-29 99 34 57 2 72-18 49 15 63-26 40 12 28 13 52 12 38 12 53-11 39-13 47-10 29-23 21 7 36-17 72 16 25 4 180-29v134H0z"/>
+<path fill="#ad9c7a" d="M0 191l69-40 37 7 66-22 70 27 54-12 80 17 117-31 28 7 37-14 19 7 34 4 60 21 38-2 30 15 36-1 61-20 36 8 83-36 48 7 78-20 51 31 60-41v121H0z"/>
+<g fill="#728981" opacity=".8"><path d="M110 218V134h9V218"/><path d="M114 134v-6h9v6"/><path d="M128 218V184h19V218"/><path d="M146 218V178h9V218"/><path d="M164 218V170h20V218"/><path d="M168 170v-6h9v6"/><path d="M182 218V196h18V218"/><path d="M200 218V205h27V218"/><path d="M218 218V171h24V218"/><path d="M222 171v-6h9v6"/><path d="M236 218V177h12V218"/><path d="M254 218V155h12V218"/><path d="M272 218V205h19V218"/><path d="M276 205v-6h9v6"/><path d="M290 218V195h24V218"/><path d="M308 218V192h16V218"/><path d="M326 218V188h10V218"/><path d="M330 188v-6h9v6"/><path d="M344 218V172h9V218"/><path d="M362 218V193h11V218"/><path d="M380 218V211h19V218"/><path d="M384 211v-6h9v6"/><path d="M398 218V136h10V218"/><path d="M416 218V211h19V218"/><path d="M434 218V192h16V218"/><path d="M438 192v-6h9v6"/><path d="M452 218V204h16V218"/><path d="M470 218V199h20V218"/><path d="M488 218V196h15V218"/><path d="M492 196v-6h9v6"/><path d="M506 218V213h21V218"/><path d="M524 218V191h15V218"/><path d="M542 218V147h9V218"/><path d="M546 147v-6h9v6"/><path d="M560 218V196h28V218"/><path d="M578 218V189h14V218"/><path d="M596 218V179h25V218"/><path d="M600 179v-6h9v6"/><path d="M614 218V175h21V218"/><path d="M632 218V210h16V218"/><path d="M650 218V205h20V218"/><path d="M654 205v-6h9v6"/><path d="M668 218V176h15V218"/><path d="M686 218V167h15V218"/><path d="M704 218V172h10V218"/><path d="M708 172v-6h9v6"/><path d="M722 218V204h22V218"/><path d="M740 218V191h25V218"/><path d="M758 218V184h8V218"/><path d="M762 184v-6h9v6"/><path d="M776 218V175h22V218"/><path d="M794 218V197h11V218"/><path d="M812 218V191h22V218"/><path d="M816 191v-6h9v6"/><path d="M830 218V136h26V218"/><path d="M848 218V184h25V218"/><path d="M866 218V213h18V218"/><path d="M870 213v-6h9v6"/><path d="M884 218V211h22V218"/><path d="M902 218V213h17V218"/><path d="M920 218V183h9V218"/><path d="M924 183v-6h9v6"/><path d="M938 218V170h24V218"/><path d="M956 218V195h17V218"/><path d="M974 218V157h15V218"/><path d="M978 157v-6h9v6"/><path d="M992 218V175h19V218"/><path d="M1010 218V183h23V218"/><path d="M1028 218V195h10V218"/><path d="M1032 195v-6h9v6"/><path d="M1046 218V192h11V218"/><path d="M1064 218V188h23V218"/><path d="M1082 218V180h17V218"/><path d="M1086 180v-6h9v6"/><path d="M1100 218V213h12V218"/><path d="M1118 218V170h18V218"/><path d="M1136 218V184h15V218"/><path d="M1140 184v-6h9v6"/><path d="M630 200l3-88h5l2 88zm13 0 3-61h5l4 61z"/></g>
+<path fill="url(#water)" d="M0 215h1200v125H0z"/>
+<path d="M638 313h28M946 230h22M65 275h38M308 279h32M152 252h26M943 268h40M827 315h31M372 273h29M542 321h46M385 284h26M248 323h47M223 290h11M850 282h23M448 315h56M282 269h42M906 319h40M617 297h47M252 302h28M16 258h12M691 286h27M776 231h7M447 224h27M573 265h56M899 286h52M712 303h49M603 304h47M364 286h51M523 231h55M801 236h42M900 280h39M341 307h25M494 248h14M114 302h57M435 263h19M56 266h25M71 288h31M387 246h24M650 281h10M866 269h32M191 257h45M906 247h19M792 249h12M713 278h26M818 322h33M474 238h7M19 302h43M323 283h42M618 295h18M289 226h15M832 279h30M869 315h50M892 314h46M914 240h53M504 310h7M678 271h30M246 263h37M580 309h13M149 306h9M49 285h43M865 259h23M44 282h6M265 221h22M377 279h21M718 243h23M91 293h33M95 297h33M551 238h21M680 237h46M667 304h57M254 232h14M139 275h53M860 319h32M37 249h54M870 264h47M477 307h29M524 305h45M546 296h36M590 261h36M846 242h18M880 292h29M390 314h29M23 228h24M290 302h35M105 234h22M638 263h55" stroke="#fff2cb" stroke-width="1.5" opacity=".58"/>
+<path d="M723 218h89m-80 5h74m-57 4h43m-82 4h84m-40 4h75m-99 5h42m-46 4h68m-30 10h32m-56 0h20m-21 9h49m-34 8h42m-70 6h54m-36 8h30" stroke="#ffdc92" stroke-width="3"/>
+<g stroke="#476462" fill="none"><path d="M292 211H942" stroke-width="4"/><path d="M318 197h485M318 210l22 -13 22 13M362 210l22 -13 22 13M406 210l22 -13 22 13M450 210l22 -13 22 13M494 210l22 -13 22 13M538 210l22 -13 22 13M582 210l22 -13 22 13M626 210l22 -13 22 13M670 210l22 -13 22 13M714 210l22 -13 22 13M758 210l22 -13 22 13" stroke-width="2"/><path d="M352 211v14m97-14v14m85-14v14m84-14v14m84-14v14m90-14v14" stroke-width="9"/></g>
+<g stroke="#314e49" fill="none" stroke-linecap="round" stroke-width="2.6"><path d="M548 65q10 0 15 8 7-10 14-11m25-14q8 0 11 7 7-8 11-8m-35 37q6-1 10 6 4-7 11-7m72-42q6 2 9 7 2-5 11-8"/></g>
+<g transform="translate(565 238)"><path fill="#365952" d="M0 0h102l-12 10H12Zm18-15h55V1H18zM48-26h9v11h-9"/><path d="M25-9h45" stroke="#f2d89f" stroke-width="6" stroke-dasharray="7 4"/><path d="M44-26h16" stroke="#a74029" stroke-width="4"/><path stroke="#eee4b4" d="M-39 13H85m-147 4H44"/></g>
+<path fill="url(#mist)" d="M0 0h1200v307H0z"/>
+<path fill="#557571" d="M0 308l785-15 100-17 225-42 90 56v50H0z"/>
+<path d="M0 335 694 303 881 274 1200 289V340H0" fill="#d8aa72"/>
+<path d="M0 334 782 300 1031 292 1200 302V340H0" fill="#c79060"/>
+<path fill="#7e8e70" d="M0 339 810 318 1000 333 1200 304v36H0"/>
+<g fill="#334d42"><path d="M0 297l887-28v5L0 310zM0 273l887-20v3L0 280z"/><path d="M0 265v49h-6v-49z"/><path d="M72 264v48h-6v-48z"/><path d="M144 263v47h-6v-47z"/><path d="M216 262v46h-6v-46z"/><path d="M288 261v45h-6v-45z"/><path d="M360 260v44h-6v-44z"/><path d="M432 259v43h-6v-43z"/><path d="M504 258v42h-6v-42z"/><path d="M576 257v41h-6v-41z"/><path d="M648 256v40h-6v-40z"/><path d="M720 255v39h-6v-39z"/><path d="M792 254v38h-6v-38z"/><path d="M864 253v37h-6v-37z"/></g>
+<g transform="translate(922 217) scale(1.45)"><path fill="#233f3c" d="M-4 45L-1 12 -17 -11 2 6 14-32 6 9 22-7 7 16 5 45"/><circle fill="#385749" cx="0" cy="-4" r="12"/><circle fill="#284d45" cx="14" cy="-20" r="9"/><circle fill="#527056" cx="-29" cy="-16" r="9"/><circle fill="#788151" cx="21" cy="-27" r="11"/><circle fill="#94a065" cx="-9" cy="0" r="7"/><circle fill="#385749" cx="-5" cy="-2" r="14"/><circle fill="#284d45" cx="19" cy="-27" r="8"/><circle fill="#527056" cx="-29" cy="-23" r="11"/><circle fill="#788151" cx="29" cy="-11" r="12"/><circle fill="#94a065" cx="31" cy="0" r="15"/><circle fill="#385749" cx="-4" cy="-23" r="10"/><circle fill="#284d45" cx="-6" cy="-14" r="14"/><circle fill="#527056" cx="4" cy="-4" r="8"/><circle fill="#788151" cx="-17" cy="-16" r="16"/><circle fill="#94a065" cx="23" cy="-25" r="9"/><circle fill="#385749" cx="9" cy="-7" r="13"/><circle fill="#284d45" cx="22" cy="-23" r="16"/><circle fill="#527056" cx="1" cy="0" r="9"/><circle fill="#788151" cx="-1" cy="-10" r="8"/><circle fill="#94a065" cx="33" cy="-19" r="13"/><circle fill="#385749" cx="8" cy="-18" r="13"/><circle fill="#284d45" cx="0" cy="-26" r="13"/><circle fill="#527056" cx="12" cy="-7" r="9"/><circle fill="#788151" cx="-15" cy="1" r="13"/><circle fill="#94a065" cx="-9" cy="-3" r="15"/><circle fill="#385749" cx="-6" cy="-18" r="7"/><circle fill="#284d45" cx="-23" cy="1" r="15"/></g>
+<path fill="#786544" d="M927 188h43v107h-43Z"/>
+<path d="M943 104 1132 69l82 27v199H941z" fill="#e6b26c"/>
+<path d="M954 127h184v46H954z" fill="#293f3a"/>
+<path d="M957 134h178v33H957Z" fill="#769080"/>
+<path d="M965 147h180m-163-25v52m30-52v52m35-52v52m36-52v52m33-52v52" stroke="#334a42" stroke-width="5"/>
+<path d="M959 133h176v7l-176 22z" fill="#f2b472" opacity=".65"/>
+<path fill="url(#roof)" d="m907 117 54-51 233-10 33 48z"/><path stroke="#1d3832" stroke-width="8" d="M906 117l300-13M953 66l272-11"/>
+<path fill="#32534b" d="M935 175h265v121H935z"/><path fill="#966c43" d="M930 176h16v120h-16zm168 0h14v121h-14z"/>
+<path d="M948 288v-53h29v53Z" fill="#31564d"/><path d="M952 263v-24h21v24Z" fill="#77927d"/><path d="M984 288v-53h29v53Z" fill="#31564d"/><path d="M988 263v-24h21v24Z" fill="#f2c176"/><path d="M1020 288v-53h29v53Z" fill="#31564d"/><path d="M1024 263v-24h21v24Z" fill="#e9bc82"/><path d="M1056 288v-53h29v53Z" fill="#31564d"/><path d="M1060 263v-24h21v24Z" fill="#77927d"/><path d="M1092 288v-53h29v53Z" fill="#31564d"/><path d="M1096 263v-24h21v24Z" fill="#f2c176"/><path d="M1128 288v-53h29v53Z" fill="#31564d"/><path d="M1132 263v-24h21v24Z" fill="#e9bc82"/><path d="M1164 288v-53h29v53Z" fill="#31564d"/><path d="M1168 263v-24h21v24Z" fill="#77927d"/><path d="M1200 288v-53h29v53Z" fill="#31564d"/><path d="M1204 263v-24h21v24Z" fill="#f2c176"/><path d="M1236 288v-53h29v53Z" fill="#31564d"/><path d="M1240 263v-24h21v24Z" fill="#e9bc82"/>
+<path d="M930 172h180v36H930z" fill="#204942" stroke="#d4a96c" stroke-width="3"/>
+<text fill="#fae5b6" x="1020" y="198" letter-spacing="8" text-anchor="middle" font-family="KaiTi, STKaiti, SimSun, serif" font-weight="bold" font-size="24">渡口商店</text>
+<path d="M930 210h181l-19 23H900Z" fill="url(#awning)"/><path d="M900 233h192v8H900z" fill="#983a28"/>
+<path d="M970 244h57v58h-57z" fill="#162f2b"/><path d="M976 247h23v51h-23z" fill="#a77b52"/><path d="M976 247h23v28l-23 15z" fill="#f7c773"/>
+<path d="M1040 222h40v72h-40" fill="#203e36"/><path fill="#db8e4a" d="M1041 245h37v32h-37Z"/><path stroke="#6e5638" stroke-width="3" d="M1041 256h37m-37 11h37m-20-25v35"/>
+<path d="M896-15l-13 337m-43-248 99-3m-91 23 77-3" stroke="#314540" stroke-width="7"/>
+<path d="m871 61-1 17m39-18-1 17m-60-16v14m81-16v14" stroke="#38493e" stroke-width="5"/>
+<path d="M852 63q-177 19-312-82M872 62Q675 66 617-21M909 64Q1002 65 1164-8M905 91q194-4 336-103M893 138q69 34 174-26" fill="none" stroke="#354941" stroke-width="2"/>
+<path d="M888 118q-11-22-41-9l-19 8" fill="none" stroke="#394d43" stroke-width="4"/><path fill="#374d42" d="M811 131q14-29 33-8z"/>
+<path fill="#fcda8e" d="M817 130q13 14 20-5z"/>
+<path fill="#143c36" d="M879 181h16v53h-16Z"/><path fill="#f9d18c" d="M881 185h11v34h-11z"/>
+<g fill="#243f38"><ellipse cx="814" cy="315" rx="79" ry="4" opacity=".6"/>
+<g fill="none" stroke="#243f38"><circle cx="789" cy="293" r="21" stroke-width="3"/><circle cx="851" cy="293" r="21" stroke-width="3"/><path d="m789 293 23-28 9 28h-32m32 0 20-27-28 2m-4-11 4 11m38 25-13-37 11-3" stroke-linejoin="round" stroke-width="3.5"/></g>
+<rect x="801" y="254" width="18" height="5" rx="2"/><path d="M842 260h22l-4 12h-14z"/><circle cx="820" cy="291" r="6"/></g>
+<g transform="translate(941 287)"><circle cy="-31" r="7" fill="#283938"/><path fill="#e6c487" d="M-7-23h12l5 20H-9Z"/><path fill="#273f38" d="M-7-6h13l2 19H3L0 0l-3 13h-6z"/></g>
+<path fill="#385c4c" d="M0 339v-38l48-2 13 7 35-7 51 9 58 3 31 11z"/>
+<g transform="translate(1154 105) scale(3.9)"><path fill="#233f3c" d="M-4 45L-1 12 -17 -11 2 6 14-32 6 9 22-7 7 16 5 45"/><circle fill="#385749" cx="15" cy="0" r="9"/><circle fill="#284d45" cx="-13" cy="-15" r="16"/><circle fill="#527056" cx="19" cy="-5" r="14"/><circle fill="#788151" cx="11" cy="-9" r="11"/><circle fill="#94a065" cx="32" cy="-16" r="7"/><circle fill="#385749" cx="-11" cy="-7" r="15"/><circle fill="#284d45" cx="8" cy="-10" r="8"/><circle fill="#527056" cx="-28" cy="-4" r="16"/><circle fill="#788151" cx="27" cy="-3" r="13"/><circle fill="#94a065" cx="-16" cy="-2" r="10"/><circle fill="#385749" cx="12" cy="-2" r="10"/><circle fill="#284d45" cx="14" cy="-13" r="14"/><circle fill="#527056" cx="-14" cy="-7" r="11"/><circle fill="#788151" cx="-16" cy="-14" r="13"/><circle fill="#94a065" cx="-5" cy="-2" r="10"/><circle fill="#385749" cx="-25" cy="0" r="7"/><circle fill="#284d45" cx="-19" cy="-11" r="8"/><circle fill="#527056" cx="-7" cy="-27" r="15"/><circle fill="#788151" cx="-24" cy="-7" r="7"/><circle fill="#94a065" cx="-17" cy="-1" r="15"/><circle fill="#385749" cx="-23" cy="-19" r="7"/><circle fill="#284d45" cx="-4" cy="-8" r="13"/><circle fill="#527056" cx="-4" cy="-20" r="8"/><circle fill="#788151" cx="30" cy="-5" r="12"/><circle fill="#94a065" cx="-19" cy="-13" r="14"/><circle fill="#385749" cx="5" cy="-20" r="7"/><circle fill="#284d45" cx="15" cy="0" r="12"/></g><g transform="translate(1198 261) scale(1.2)"><path fill="#233f3c" d="M-4 45L-1 12 -17 -11 2 6 14-32 6 9 22-7 7 16 5 45"/><circle fill="#385749" cx="8" cy="-22" r="15"/><circle fill="#284d45" cx="8" cy="-2" r="8"/><circle fill="#527056" cx="13" cy="0" r="11"/><circle fill="#788151" cx="-8" cy="-13" r="14"/><circle fill="#94a065" cx="2" cy="-15" r="9"/><circle fill="#385749" cx="-28" cy="-14" r="9"/><circle fill="#284d45" cx="-25" cy="0" r="12"/><circle fill="#527056" cx="29" cy="-18" r="11"/><circle fill="#788151" cx="-1" cy="-20" r="12"/><circle fill="#94a065" cx="28" cy="-7" r="15"/><circle fill="#385749" cx="11" cy="-15" r="16"/><circle fill="#284d45" cx="-2" cy="-24" r="10"/><circle fill="#527056" cx="25" cy="-9" r="10"/><circle fill="#788151" cx="-27" cy="-3" r="15"/><circle fill="#94a065" cx="5" cy="-17" r="9"/><circle fill="#385749" cx="-12" cy="-25" r="8"/><circle fill="#284d45" cx="-13" cy="-4" r="9"/><circle fill="#527056" cx="-21" cy="-25" r="10"/><circle fill="#788151" cx="18" cy="0" r="16"/><circle fill="#94a065" cx="-1" cy="1" r="14"/><circle fill="#385749" cx="15" cy="1" r="8"/><circle fill="#284d45" cx="14" cy="-10" r="11"/><circle fill="#527056" cx="3" cy="-26" r="16"/><circle fill="#788151" cx="2" cy="-8" r="11"/><circle fill="#94a065" cx="30" cy="-16" r="7"/><circle fill="#385749" cx="14" cy="-26" r="7"/><circle fill="#284d45" cx="-15" cy="-16" r="7"/></g><g transform="translate(115 321) scale(0.54)"><path fill="#233f3c" d="M-4 45L-1 12 -17 -11 2 6 14-32 6 9 22-7 7 16 5 45"/><circle fill="#385749" cx="-7" cy="-6" r="13"/><circle fill="#284d45" cx="-8" cy="-27" r="14"/><circle fill="#527056" cx="21" cy="-13" r="9"/><circle fill="#788151" cx="19" cy="-26" r="14"/><circle fill="#94a065" cx="-10" cy="-9" r="16"/><circle fill="#385749" cx="6" cy="-17" r="10"/><circle fill="#284d45" cx="27" cy="-19" r="14"/><circle fill="#527056" cx="-16" cy="-11" r="16"/><circle fill="#788151" cx="-20" cy="-15" r="16"/><circle fill="#94a065" cx="14" cy="-5" r="11"/><circle fill="#385749" cx="26" cy="-5" r="11"/><circle fill="#284d45" cx="-20" cy="-8" r="14"/><circle fill="#527056" cx="26" cy="-10" r="16"/><circle fill="#788151" cx="27" cy="-12" r="9"/><circle fill="#94a065" cx="29" cy="-12" r="16"/><circle fill="#385749" cx="14" cy="-1" r="12"/><circle fill="#284d45" cx="31" cy="-26" r="12"/><circle fill="#527056" cx="-4" cy="-15" r="16"/><circle fill="#788151" cx="2" cy="-20" r="8"/><circle fill="#94a065" cx="-25" cy="-5" r="11"/><circle fill="#385749" cx="23" cy="-9" r="15"/><circle fill="#284d45" cx="3" cy="-15" r="14"/><circle fill="#527056" cx="5" cy="-19" r="10"/><circle fill="#788151" cx="27" cy="-8" r="8"/><circle fill="#94a065" cx="-22" cy="-2" r="13"/><circle fill="#385749" cx="30" cy="-19" r="14"/><circle fill="#284d45" cx="-2" cy="-21" r="9"/></g>
+<path d="M1122 277h78v46h-79zm-28 9h25v31h-24z" fill="#1b413a"/>
+<path d="M1119 278h81m-108 12h26" stroke="#c49562" stroke-width="4"/>
+<path d="m0 337 1200-3v6H0z" fill="#2b4a3f"/>
+<rect x="0" y="0" width="1200" height="340" filter="url(#grain)" opacity=".125" style="mix-blend-mode:multiply"/>
+</svg></template>
+<noscript>请使用支持 JavaScript 的浏览器打开游戏。</noscript>
+<script>
+const eras={},localEvents={};
+const places={
+  foshan:['广东','佛山','西江','陶瓷工坊','窑炉技师','釉料','陶瓷',1.07,48,'骑楼、窑火和龙舟鼓'],
+  suzhou:['江苏','苏州','运河','织造厂','面料设计师','染料','丝绸',1.11,58,'水巷、评弹和织机声'],
+  wuhan:['湖北','武汉','长江','船厂','船舶技师','船用零件','船模',1.02,45,'轮渡、桥影和早点摊'],
+  yibin:['四川','宜宾','三江口','茶叶合作社','制茶师','茶叶','茶具',.94,34,'江雾、茶园和一碗燃面'],
+  harbin:['黑龙江','哈尔滨','松花江','机修厂','机械技师','轴承','木制冰刀架',.98,38,'冰场、老厂房和面包香'],
+  lanzhou:['甘肃','兰州','黄河','水车作坊','水利技师','木料','水车模型',.96,36,'河滩、老水车和牛肉面']
+};
+const households=[
+  ['手艺人家','家里靠修补旧物过日子。你摸到的第一件玩具，是个少了几颗齿的旧齿轮。',[4,6,4,8]],
+  ['小店人家','你在柜台后面学会数数。家里那台算盘少了一颗珠子，你知道它藏在哪。',[7,3,4,8]],
+  ['渡口人家','家里总有人在码头值班。大半条街的邻居都接过你放学，谁家的饭你都吃过。',[5,3,7,8]]
+];
+const ages=[6,10,13,16,18,19,23,25,26,28,30,32,35,38,42,45,52,60,65,33,40];
+const localIndex={13:0,26:1,42:2},eraIndex={10:0,18:1,25:2,32:3};
+const giftTypes=['一门手艺','一笔积蓄','一本通讯录'];
+const statNames=['积蓄','本事','亲情','精力'];
+const areaKeys=Object.keys(places);
+const familyNames=['许南','沈清和','林小川','方晴','周远','张晓宁','夏禾','陆小舟'];
+const namesForYear=['渡口收音机','半卷胶片','绿皮慢车','夜市烧烤摊','有声的明信片','七号饭柜'];
+function randInt(n){return Math.floor(Math.random()*n)}
+function birth(year,area,name){
+  return {year,area:places[area]?area:areaKeys[randInt(areaKeys.length)],family:randInt(3),name:name.trim()||familyNames[randInt(familyNames.length)],seed:randInt(2147483646)+1};
+}
+// Each age has an independent draw, so revisiting a choice doesn't reroll unrelated events.
+function draw(g,key,n){
+  let v=(g.setup.seed+Math.imul(key+13,2654435761))>>>0;
+  v=(v^(v>>>16))>>>0; v=Math.imul(v,0x7feb352d);
+  v=Math.imul(v^(v>>>15),0x846ca68b);
+  return ((v^(v>>>16))>>>0)%n;
+}
+function gameAt(setup,history=[]){
+  const area=places[setup.area] ? setup.area:'wuhan';
+  const g={setup:{...setup,area},region:places[area],n:0,history:[],records:[],stats:[...households[setup.family][2]],
+    role:'小学生',education:'在读',factor:0,kin:'',home:false,shop:-1,career:-1,gift:-1,bonus:0,rate:0};
+  g.stats[0]*=cost(g,6,setup.year+6);
+  prepare(g);
+  for (const i of history) play(g,i);
+  return g;
+}
+function money(x){return (x<0?'−':'')+'¥'+Math.abs(x).toLocaleString('zh-CN')}
+function unit(g,y){
+  const anchors=[49,137,545,1650,3950,6200,7500,8500,9500,10500,11500,12500,13500,14500];
+  const t=Math.max(0,(y-1976)/10),i=Math.floor(t),p=anchors[i]||15000;
+  return Math.round((p+((anchors[i+1]||p)-p)*(t-i))*g.region[7]);
+}
+// The weight of an event ranges from a child's pocket money to opening a shop.
+const spending={6:.012,10:.009,13:.012,16:.09,18:.22,19:.85,23:.5,25:.15,26:.045,
+  28:.75,30:.18,32:.08,35:2,38:4,42:.12,45:1.25,52:.85,60:.4,65:1,33:4,40:.14};
+function cost(g,age=g.age,year=g.year){
+  return Math.max(1,Math.round(unit(g,year)*spending[age]));
+}
+function pay(g,y=g.year){
+  if (!g.factor) return 0;
+  const skill=Math.min(.55,g.stats[1]*.022);
+  return Math.round(unit(g,y)*(g.factor+skill+g.rate)*(g.stats[3]<=2?.79:1));
+}
+function yearOf(g,i){return g.setup.year+ages[i]+(i>=19?32:0)}
+function advance(g){
+  let cash=0;
+  const to=yearOf(g,g.n+1);
+  for(let y=g.year;y<to;y++){
+    const salary=pay(g,y);
+    if(salary){
+      const saved=.19+(g.home?.09:0)+(g.kin===2?.025:0);
+      cash+=Math.round(salary*12*saved);
+    }else cash+=Math.max(1,Math.round(unit(g,y)*(g.age<13?.028:g.age<18?.1:.24)));
+  }
+  g.stats[0]+=cash;
+  g.stats[3]=Math.min(12,g.stats[3]+1);
+  return cash;
+}
+function houseCost(g){return Math.round(unit(g,g.year)*g.region[8])}
+function giftAmount(g){return Math.round(g.stats[0]*.30)}
+function prepare(g){
+  if(g.n>=ages.length){g.event=null;return}
+  const {year,area}=g.setup;
+  g.age=ages[g.n];g.year=yearOf(g,g.n);
+  const a=g.age;
+  if(a===13)g.role='初中生';
+  let scene;
+  if (a in eraIndex) scene=eras[year].scenes[eraIndex[a]];
+  else if(a in localIndex){
+    const pool=localEvents[area]?.[localIndex[a]]||localPool(g);
+    scene=pool[draw(g,a,pool.length)];
+  }
+  else scene=story(g);
+  g.kind=a in localIndex?'家乡际遇':a in eraIndex?'时代印记':a===30?'意外来信':g.n>=19?'下一代':'人生路口';
+  const localize=s=>s.replaceAll('江湾站','老车站').replaceAll('江湾',g.region[1])
+    .replaceAll('县里的','街上的').replaceAll('县里电脑城','城里电脑城').replaceAll('去县城读高中','住校读高中')
+    .replaceAll('省城','邻城').replaceAll('省会','邻城');
+  g.event=[localize(scene[0]),localize(scene[1]),scene[2].map((o,i)=>{
+    const d=[...o[2]];d[0]*=cost(g);
+    let locked=o[4]||'';
+    if(a===35&&i===0) d[0]=-houseCost(g);
+    if(a===65&&i===1) d[0]=-giftAmount(g);
+    if(a===38&&i===0&&g.stats[1]>=10) d[0]=Math.round(d[0]*.5);
+    if(a===38&&i===1&&g.stats[2]>=10) d[0]=Math.round(d[0]*.6);
+    if(a===33&&i===1&&g.gift===2) d[0]=Math.round(d[0]*.5);
+    for(let j=1;j<4;j++) d[j]=Math.min(d[j],(j===3?12:40)-g.stats[j]);
+    if(g.stats[0]+d[0]<0) locked='积蓄不足';
+    if(g.stats[3]+d[3]<0) locked='精力不足';
+    return [localize(o[0]),localize(o[1]),d,localize(o[3]),locked];
+  })];
+}
+function stamp(g,i){
+  const a=g.age;
+  if(a===16)g.role=['高中生','职校生','高中生'][i];
+  if(a===19){g.education=['大学','职业培训','工作中自学'][i];g.role=['大学生','学徒','店员'][i];g.factor=[0,.5,.82][i]}
+  if(a===23){
+    g.career=i;
+    g.role=[g.region[4],'采购员','街坊店员'][i];
+    g.factor=[1.19,1.37,.94][i]+(g.education==='大学'?.16:g.education==='职业培训'&&i===0?.2:0);
+  }
+  if(a===28)g.kin=i;
+  if(a===35)g.home=i===0;
+  if(a===38){
+    g.shop=i;g.rate=i===0?.22:i===1?.5:.09;
+    if(i!==2){g.role=i===0?'作坊主':'铺子老板';g.factor=i===0?1.12:1.20}
+  }
+  if(a===45) g.rate+=i===0?.31:i===1?.52:-.06;
+  if(a===60){g.late=i;g.factor=[.84,1.07,.51][i];g.rate=0;g.role=['带徒师傅','店铺顾问','退休街坊'][i]}
+  if(a===65){g.gift=i;g.reserve=giftAmount(g);g.role='退休'}
+  if(a===33){g.role=['设计师','门店合伙人','社区工作者'][i];g.factor=[1.2,1.36,.95][i];g.childPath=i}
+}
+function play(g,i){
+  if(!g.event||!g.event[2][i]||g.event[2][i][4])throw new Error('不可用的人生选择');
+  const o=g.event[2][i],prev=[...g.stats],a=g.age;
+  const row={title:g.event[0],age:a,year:g.year,choice:o[0],text:o[1],echo:o[3],kind:g.kind,pick:i,child:g.n>=19};
+  stamp(g,i);
+  g.stats=g.stats.map((v,j)=>Math.max(0,Math.min(j===3?12:j===0?Infinity:40,v+o[2][j])));
+  row.delta=g.stats.map((v,j)=>v-prev[j]);row.after=[...g.stats];row.role=g.role;
+  g.history.push(i);g.records.push(row);
+  if(a===65){
+    g.parent={stats:[...g.stats],role:g.records[15].role,home:g.home};
+    g.stats=[unit(g,g.year)*9+(i===1?g.reserve:0),6+(i===0?Math.ceil(g.stats[1]*.6):0),6+(i===2?Math.ceil(g.stats[2]*.65):0),10];
+    g.role='小满 · 待业';g.factor=0;g.home=false;g.rate=0;
+  }else if(g.n+1<ages.length)row.income=advance(g);
+  g.n++;prepare(g);
+  return row;
+}
+function finish(g){
+  const [cash,skill,bond,energy]=g.parent.stats;
+  const base=unit(g,g.setup.year+65);
+  const profiles=[
+    [bond>=24&&skill>=26,'有灯火的家','有人来求手艺，有人只为讨碗热汤。你给这两种人都留了门。'],
+    [cash>=base*150&&bond<16,'空下来的主桌','你攒够了买下几家店的钱，才想起一家人已经很久没坐在同一张桌前。'],
+    [energy<=7||g.late===2&&g.records[15].after[3]<=6,'迟来的长假','这些年你很会赶路，到了今天，终于有时间等一班不必赶的船。'],
+    [bond>=26,'一条街的家人','过生日那天，从街头到巷口，每扇门里都有人端着一碗长寿面等你。'],
+    [cash>=base*155,'街角的实业家','你从零零碎碎的生意里攒出一份家底，街坊们还爱找你算第一笔账。'],
+    [skill>=29,'一双会造梦的手','几个徒弟在不同的地方挂起招牌。他们教新人的第一句话，都有你的口音。'],
+    [g.parent.home,'窗前那棵树','你有了自己的窗台。每年春天，窗前的那棵树都有枝桠伸进来。'],
+    [true,'江水慢慢流','没什么事值得写进地方志。但老街上的人，每个都能讲一段你的故事。']
+  ];
+  const p=profiles.find(o=>o[0]);
+  return {title:p[1],text:p[2],after:g.records.at(-1).echo};
+}
+
+</script>
+<script>
+/* 中国行政区划数据集（持续更新版）· nbsetsail
+ * https://github.com/nbsetsail/real-china-division
+ * CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+ * 2026-09-11 抓取的源数据经筛选、展平、简化省名，另补台湾市名。详见《数据来源.md》。
+ */
+const cities={
+  "北京":["北京市"],
+  "天津":["天津市"],
+  "河北":["石家庄市","唐山市","秦皇岛市","邯郸市","邢台市","保定市","张家口市","承德市","沧州市","廊坊市","衡水市","辛集市","晋州市","新乐市","遵化市","迁安市","滦州市","武安市","南宫市","沙河市","涿州市","定州市","安国市","高碑店市","平泉市","泊头市","任丘市","黄骅市","河间市","霸州市","三河市","深州市"],
+  "山西":["太原市","大同市","阳泉市","长治市","晋城市","朔州市","晋中市","运城市","忻州市","临汾市","吕梁市","古交市","高平市","怀仁市","介休市","永济市","河津市","原平市","侯马市","霍州市","孝义市","汾阳市"],
+  "内蒙古":["呼和浩特市","包头市","乌海市","赤峰市","通辽市","鄂尔多斯市","呼伦贝尔市","巴彦淖尔市","乌兰察布市","兴安盟","锡林郭勒盟","阿拉善盟","霍林郭勒市","满洲里市","牙克石市","扎兰屯市","额尔古纳市","根河市","丰镇市","乌兰浩特市","阿尔山市","二连浩特市","锡林浩特市"],
+  "辽宁":["沈阳市","大连市","鞍山市","抚顺市","本溪市","丹东市","锦州市","营口市","阜新市","辽阳市","盘锦市","铁岭市","朝阳市","葫芦岛市","新民市","瓦房店市","庄河市","海城市","东港市","凤城市","凌海市","北镇市","盖州市","大石桥市","灯塔市","调兵山市","开原市","北票市","凌源市","兴城市"],
+  "吉林":["长春市","吉林市","四平市","辽源市","通化市","白山市","松原市","白城市","延边朝鲜族自治州","榆树市","德惠市","公主岭市","蛟河市","桦甸市","舒兰市","磐石市","双辽市","梅河口市","集安市","临江市","扶余市","洮南市","大安市","延吉市","图们市","敦化市","珲春市","龙井市","和龙市"],
+  "黑龙江":["哈尔滨市","齐齐哈尔市","鸡西市","鹤岗市","双鸭山市","大庆市","伊春市","佳木斯市","七台河市","牡丹江市","黑河市","绥化市","大兴安岭地区","尚志市","五常市","讷河市","虎林市","密山市","铁力市","同江市","富锦市","抚远市","绥芬河市","海林市","宁安市","穆棱市","东宁市","北安市","五大连池市","嫩江市","安达市","肇东市","海伦市","漠河市"],
+  "上海":["上海市"],
+  "江苏":["南京市","无锡市","徐州市","常州市","苏州市","南通市","连云港市","淮安市","盐城市","扬州市","镇江市","泰州市","宿迁市","江阴市","宜兴市","新沂市","邳州市","溧阳市","常熟市","张家港市","昆山市","太仓市","启东市","如皋市","海安市","东台市","仪征市","高邮市","丹阳市","扬中市","句容市","兴化市","靖江市","泰兴市"],
+  "浙江":["杭州市","宁波市","温州市","嘉兴市","湖州市","绍兴市","金华市","衢州市","舟山市","台州市","丽水市","建德市","余姚市","慈溪市","瑞安市","乐清市","龙港市","海宁市","平湖市","桐乡市","诸暨市","嵊州市","兰溪市","义乌市","东阳市","永康市","江山市","温岭市","临海市","玉环市","龙泉市"],
+  "安徽":["合肥市","芜湖市","蚌埠市","淮南市","马鞍山市","淮北市","铜陵市","安庆市","黄山市","滁州市","阜阳市","宿州市","六安市","亳州市","池州市","宣城市","巢湖市","无为市","桐城市","潜山市","天长市","明光市","界首市","宁国市","广德市"],
+  "福建":["福州市","厦门市","莆田市","三明市","泉州市","漳州市","南平市","龙岩市","宁德市","福清市","永安市","石狮市","晋江市","南安市","邵武市","武夷山市","建瓯市","漳平市","福安市","福鼎市"],
+  "江西":["南昌市","景德镇市","萍乡市","九江市","新余市","鹰潭市","赣州市","吉安市","宜春市","抚州市","上饶市","乐平市","瑞昌市","共青城市","庐山市","贵溪市","瑞金市","龙南市","井冈山市","丰城市","樟树市","高安市","德兴市"],
+  "山东":["济南市","青岛市","淄博市","枣庄市","东营市","烟台市","潍坊市","济宁市","泰安市","威海市","日照市","临沂市","德州市","聊城市","滨州市","菏泽市","胶州市","平度市","莱西市","滕州市","龙口市","莱阳市","莱州市","招远市","栖霞市","海阳市","青州市","诸城市","寿光市","安丘市","高密市","昌邑市","曲阜市","邹城市","新泰市","肥城市","荣成市","乳山市","乐陵市","禹城市","临清市","邹平市"],
+  "河南":["郑州市","开封市","洛阳市","平顶山市","安阳市","鹤壁市","新乡市","焦作市","濮阳市","许昌市","漯河市","三门峡市","南阳市","商丘市","信阳市","周口市","驻马店市","巩义市","荥阳市","新密市","新郑市","登封市","舞钢市","汝州市","林州市","卫辉市","辉县市","长垣市","沁阳市","孟州市","禹州市","长葛市","义马市","灵宝市","邓州市","永城市","项城市","济源市"],
+  "湖北":["武汉市","黄石市","十堰市","宜昌市","襄阳市","鄂州市","荆门市","孝感市","荆州市","黄冈市","咸宁市","随州市","恩施土家族苗族自治州","大冶市","丹江口市","宜都市","当阳市","枝江市","老河口市","枣阳市","宜城市","钟祥市","京山市","应城市","安陆市","汉川市","石首市","洪湖市","松滋市","监利市","麻城市","武穴市","赤壁市","广水市","恩施市","利川市","仙桃市","潜江市","天门市"],
+  "湖南":["长沙市","株洲市","湘潭市","衡阳市","邵阳市","岳阳市","常德市","张家界市","益阳市","郴州市","永州市","怀化市","娄底市","湘西土家族苗族自治州","浏阳市","宁乡市","醴陵市","湘乡市","韶山市","耒阳市","常宁市","武冈市","邵东市","汨罗市","临湘市","津市市","沅江市","资兴市","祁阳市","洪江市","冷水江市","涟源市","吉首市"],
+  "广东":["广州市","韶关市","深圳市","珠海市","汕头市","佛山市","江门市","湛江市","茂名市","肇庆市","惠州市","梅州市","汕尾市","河源市","阳江市","清远市","东莞市","中山市","潮州市","揭阳市","云浮市","乐昌市","南雄市","台山市","开平市","鹤山市","恩平市","廉江市","雷州市","吴川市","高州市","化州市","信宜市","四会市","兴宁市","陆丰市","阳春市","英德市","连州市","普宁市","罗定市"],
+  "广西":["南宁市","柳州市","桂林市","梧州市","北海市","防城港市","钦州市","贵港市","玉林市","百色市","贺州市","河池市","来宾市","崇左市","横州市","荔浦市","岑溪市","东兴市","桂平市","北流市","靖西市","平果市","合山市","凭祥市"],
+  "海南":["海口市","三亚市","三沙市","儋州市","五指山市","琼海市","文昌市","万宁市","东方市"],
+  "重庆":["重庆市"],
+  "四川":["成都市","自贡市","攀枝花市","泸州市","德阳市","绵阳市","广元市","遂宁市","内江市","乐山市","南充市","眉山市","宜宾市","广安市","达州市","雅安市","巴中市","资阳市","阿坝藏族羌族自治州","甘孜藏族自治州","凉山彝族自治州","都江堰市","彭州市","邛崃市","崇州市","简阳市","广汉市","什邡市","绵竹市","江油市","射洪市","隆昌市","峨眉山市","阆中市","华蓥市","万源市","马尔康市","康定市","西昌市","会理市"],
+  "贵州":["贵阳市","六盘水市","遵义市","安顺市","毕节市","铜仁市","黔西南布依族苗族自治州","黔东南苗族侗族自治州","黔南布依族苗族自治州","清镇市","盘州市","赤水市","仁怀市","黔西市","兴义市","兴仁市","凯里市","都匀市","福泉市"],
+  "云南":["昆明市","曲靖市","玉溪市","保山市","昭通市","丽江市","普洱市","临沧市","楚雄彝族自治州","红河哈尼族彝族自治州","文山壮族苗族自治州","西双版纳傣族自治州","大理白族自治州","德宏傣族景颇族自治州","怒江傈僳族自治州","迪庆藏族自治州","安宁市","宣威市","澄江市","腾冲市","水富市","楚雄市","禄丰市","个旧市","开远市","蒙自市","弥勒市","文山市","景洪市","大理市","瑞丽市","芒市","泸水市","香格里拉市"],
+  "西藏":["拉萨市","日喀则市","昌都市","林芝市","山南市","那曲市","阿里地区","米林市","错那市"],
+  "陕西":["西安市","铜川市","宝鸡市","咸阳市","渭南市","延安市","汉中市","榆林市","安康市","商洛市","兴平市","彬州市","韩城市","华阴市","子长市","神木市","旬阳市"],
+  "甘肃":["兰州市","嘉峪关市","金昌市","白银市","天水市","武威市","张掖市","平凉市","酒泉市","庆阳市","定西市","陇南市","临夏回族自治州","甘南藏族自治州","华亭市","玉门市","敦煌市","临夏市","合作市"],
+  "青海":["西宁市","海东市","海北藏族自治州","黄南藏族自治州","海南藏族自治州","果洛藏族自治州","玉树藏族自治州","海西蒙古族藏族自治州","同仁市","玉树市","格尔木市","德令哈市","茫崖市"],
+  "宁夏":["银川市","石嘴山市","吴忠市","固原市","中卫市","灵武市","青铜峡市"],
+  "新疆":["乌鲁木齐市","克拉玛依市","吐鲁番市","哈密市","昌吉回族自治州","博尔塔拉蒙古自治州","巴音郭楞蒙古自治州","阿克苏地区","克孜勒苏柯尔克孜自治州","喀什地区","和田地区","伊犁哈萨克自治州","塔城地区","阿勒泰地区","昌吉市","阜康市","博乐市","阿拉山口市","库尔勒市","阿克苏市","库车市","阿图什市","喀什市","和田市","伊宁市","奎屯市","霍尔果斯市","塔城市","乌苏市","沙湾市","阿勒泰市","石河子市","阿拉尔市","图木舒克市","五家渠市","北屯市","铁门关市","双河市","可克达拉市","昆玉市","胡杨河市","新星市","白杨市","草湖市"],
+  "台湾":["台北市","新北市","桃园市","台中市","台南市","高雄市","基隆市","新竹市","嘉义市","宜兰市","竹北市","苗栗市","头份市","彰化市","员林市","南投市","斗六市","太保市","朴子市","屏东市","台东市","花莲市","马公市"],
+  "香港":["香港特别行政区"],
+  "澳门":["澳门特别行政区"]
+};
+
+</script>
+<script>
+// 江湾故事中各地的虚构营生。依次为铺厂、行当、用料、成品、吃食、街景。
+const flavors = {
+  北京: ['硬木家具坊', '细木匠', '核桃木', '书桌椅', '芝麻酱烧饼', '槐花飘进院门的胡同口'],
+  天津: ['木版画坊', '刻版师', '梨木板', '套色年画', '锅巴菜', '桥头摆着旧书的早点摊'],
+  河北: ['苇编作坊', '苇编师', '芦苇', '苇帘', '缸炉烧饼', '窗下晒着玉米的杂货铺'],
+  山西: ['漆器作坊', '髹漆师', '生漆', '描金漆盘', '刀削面', '青砖院墙背后的小戏台'],
+  内蒙古: ['皮具厂', '皮具匠', '牛皮', '旅行箱包', '羊肉烧卖', '白杨树下停满车的早市'],
+  辽宁: ['炊具厂', '模具工', '铝板', '蒸锅', '海菜包子', '厂区礼堂门前的露天舞场'],
+  吉林: ['木玩具厂', '木雕师', '椴木', '拼装积木', '黏豆包', '飘着松香的木材站台'],
+  黑龙江: ['乐器厂', '调音师', '黄铜簧片', '口琴', '锅包肉', '双层窗上结满冰花的小饭馆'],
+  上海: ['钟表厂', '钟表匠', '发条钢带', '机械座钟', '葱油拌面', '晾衣竿搭过头顶的弄堂'],
+  江苏: ['织锦工坊', '织锦师', '蚕丝', '锦缎靠垫', '桂花糯米藕', '临水人家门前的石阶'],
+  浙江: ['竹器厂', '竹编师', '毛竹', '竹编提篮', '葱油饼', '雨后沿河支起的茶摊'],
+  安徽: ['制墨作坊', '制墨师', '松烟', '墨锭礼盒', '毛豆腐', '白墙下摊开竹匾的晒场'],
+  福建: ['纸伞作坊', '制伞师', '桐油', '手绘纸伞', '芋泥', '榕树荫里乘凉的石板巷'],
+  江西: ['瓷器厂', '陶瓷彩绘师', '白瓷土', '青花餐具', '瓦罐汤', '窑火映亮的河埠头'],
+  山东: ['风筝作坊', '风筝匠', '竹篾', '燕子风筝', '鲅鱼水饺', '麦香飘过的村头大集'],
+  河南: ['民族乐器厂', '制琴师', '桐木', '古筝琴架', '水煎包', '收音机里唱着戏的修车摊'],
+  湖北: ['铜器作坊', '打铜匠', '铜板', '戏班锣鼓', '排骨藕汤', '渡船汽笛响起的芦苇滩'],
+  湖南: ['刺绣工坊', '刺绣师', '真丝绣线', '花鸟绣屏', '糖油粑粑', '巷子里飘着剁椒香的菜场'],
+  广东: ['灯饰厂', '灯饰装配工', '彩色玻璃', '花窗壁灯', '艇仔粥', '骑楼下刚开张的早市'],
+  广西: ['藤器作坊', '藤编师', '藤条', '藤桌椅', '五色糯米饭', '芭蕉叶扫过窗沿的米粉铺'],
+  海南: ['椰雕工坊', '椰雕师', '老椰壳', '雕花茶碗', '清补凉', '椰影摇晃的露天理发摊'],
+  重庆: ['搪瓷厂', '搪瓷彩绘工', '瓷釉', '搪瓷饭盒', '酸辣粉', '爬完长坡才到的夜宵摊'],
+  四川: ['竹家具坊', '竹匠', '老竹竿', '竹制茶桌椅', '红糖糍粑', '盖碗轻碰的街边茶馆'],
+  贵州: ['蜡染工坊', '蜡染师', '蜂蜡', '蜡染窗帘', '酸汤鱼', '细雨打湿的石梯小巷'],
+  云南: ['锻铜作坊', '锻铜师', '紫铜', '铜制炊具', '烤饵块', '鲜花与野菌摆在一起的早市'],
+  西藏: ['木碗作坊', '旋木匠', '桦木', '彩绘木碗', '藏面', '午后坐满街坊的甜茶馆'],
+  陕西: ['皮影工坊', '皮影雕刻师', '熟牛皮', '皮影戏偶', '油泼面', '院里刚挂起的白布影窗'],
+  甘肃: ['制砚作坊', '刻砚师', '砚石', '雕花砚台', '浆水面', '老梨树旁歇脚的长途车站'],
+  青海: ['织毯厂', '织毯师', '羊毛纱', '几何纹挂毯', '炕锅羊肉', '油菜花田边的道班小屋'],
+  宁夏: ['制毡作坊', '擀毡工', '绵羊毛', '羊毛毡垫', '羊肉臊子面', '渠边柳荫里卖瓜的凉棚'],
+  新疆: ['木器作坊', '木旋工', '杏木', '雕花果盘', '烤包子', '葡萄架下摆满果筐的院落'],
+  香港: ['成衣厂', '服装制版师', '斜纹布', '西装', '菠萝包', '电扇吱呀转动的茶餐厅'],
+  澳门: ['饼食工坊', '糕饼师', '绿豆粉', '杏仁饼礼盒', '水蟹粥', '百叶窗外飘着饼香的斜巷'],
+  台湾: ['自行车厂', '车架焊工', '钢管', '自行车架', '炒米粉', '机车在檐下排成行的夜市']
+};
+
+</script>
+<script>
+Object.assign(eras, {
+  1970: {
+    label: '渡口收音机',
+    intro: '江水泡坏了家里唯一的收音机。今晚的评书，谁来讲完？',
+    scenes: [
+      ['没听完的评书', '水刚退，阿禾从你家铺子里捞出那台收音机。一晃，里头也有潮声。今晚评书大结局，街坊们照例拎着竹椅来了。', [
+        ['拿压岁钱去拜修理师傅', '你买来一截漆包线，跟师傅绕了半宿线圈。天快亮时，喇叭里传出第一声鸡叫。', [-1, 3, 0, -1], '师傅把用了半辈子的烙铁送了你，说你小时候绕的线圈，到现在都没松。'],
+        ['借邻家的收音机卖瓜子', '你跑了三条街才借到一台。等你把最后一包瓜子卖完，书里的大侠已经归隐了。', [2, 0, 0, -1], '街坊们还记得那晚的瓜子，每逢你路过，总有人追着问大侠最后去了哪儿。'],
+        ['和阿禾现编一个结局', '你俩拿锅盖当铜锣，让大侠在渡口开了家面馆。娘笑得直抹眼泪，锅盖也敲歪了。', [0, 0, 3, -1], '阿禾往你兜里塞了张手画的饭票，上头写着“大侠面馆，终身免单”。']
+      ]],
+      ['一张南下的车票', '桥头贴出南方收录机厂的招工单，包住，明早发车。县里的夜校也在收电器班学费。饭桌上，爹把攒下的钱推到你面前。', [
+        ['白天帮工，晚上学电路', '学费交掉半年的零用钱。夜里十点收班，你借着末班渡船的灯背完了电阻色环。', [-2, 4, 0, -1], '夜校同桌寄来一本自编的维修手册，扉页还印着你画在作业背面的渡船。'],
+        ['赶早班车进厂攒钱', '你站了十几个钟头的流水线，头一个月就寄了钱。家里回信只问，宿舍热不热。', [4, 1, -1, -2], '那年同宿舍的工友回乡开了店，缺货时肯先把整箱零件赊给你。'],
+        ['留下来替爹守一个夏天', '你把车钱换成两张戏票，让爹娘也过回礼拜天。爹头一回把整串铺门钥匙交给你。', [-1, 1, 3, 0], '爹把两张褪色的票根夹在账簿里。那天的流水一栏，写着“跟你娘去看戏”。']
+      ]],
+      ['停电的夜市', '七月的江湾连停三晚电。渡口新开了夜市，摊主们凑钱找人想办法。你家后院有一辆旧单车，车头还装着磨电灯。', [
+        ['试做一套脚踏照明灯', '你拆掉车轮，带着一身机油试了两夜。灯终于亮了，一排摊主抢着上来蹬。', [-2, 4, 1, -2], '旧车被搬进了小学的自然教室。每回灯泡一亮，孩子们就齐声喊你的名字。'],
+        ['包船去对岸批发冰块', '你押上半船冰的钱，用棉被裹着抢运。到岸化掉两成，剩下的被鱼摊一抢而空。', [4, 0, 0, -2], '当年帮你抬冰的船老大如今跑冷运，过年总给你留一箱开江的鲜鱼。'],
+        ['带一家人去江滩乘凉', '你关了铺门，切开井水里冰着的西瓜。娘枕着你的腿睡着了，蒲扇滑进了沙里。', [-1, 0, 2, 3], '娘现在出门总带两把蒲扇。她说一把留给你，一把留给那个夏天。']
+      ]],
+      ['最后一场露天电影', '江堤要修步道，老放映队在渡口摆最后一场。幕布刚撑好，音箱就哑了。阿禾举着一台借来的摄像机，正朝你招手。', [
+        ['借来两只喇叭重新布线', '你赔进去一件烫坏的衬衫。银幕上的火车一声长鸣，江上真有船跟着回了一声。', [-1, 3, 1, -2], '阿禾剪了段片头送给你。两声长鸣之间，能听见你小声说了句“成了”。'],
+        ['接下当晚的录像刻盘生意', '你给台前幕后每个人录了一小段，连夜刻完四十张盘。收工才发现没给自己留一张。', [3, 1, 0, -2], '有位搬去外省的街坊特意寄回一张碟。封面是你扛着摄像机的背影。'],
+        ['陪爹娘给无声电影配音', '你推掉一单活儿，给爹念字幕。娘忽然学起女主角的腔调，整排观众都笑出了声。', [-2, 0, 4, 1], '阿禾把那晚的笑声录了下来。你一听就能认出，最先笑的是爹。']
+      ]]
+    ]
+  },
+  1980: {
+    label: '半卷胶片',
+    intro: '一架借来的相机，三次按快门的机会。你最想留住谁？',
+    scenes: [
+      ['最后三张底片', '舅舅借来一架傻瓜相机。胶卷只剩三张了，阿禾在江边追肥皂泡，爹娘忙着给铺子刷漆。明早就得把相机还回去。', [
+        ['试着拍下肥皂泡里的江面', '你把洗照片的钱全花光了。两张糊成一片，第三张里，小小的泡泡刚好装下一艘船。', [-1, 3, 0, 0], '照相馆搬家了，橱窗里还摆着那艘小船。老板说总有孩子问，怎么把船装进去。'],
+        ['在渡口招揽合影的生意', '你给三拨游客拍了合影，扣掉冲印和邮票钱还够买双球鞋。阿禾等到天黑也没拍上。', [2, 1, -1, 0], '一位老客人带着当年那张照片回江湾，托你在同一棵柳树下再拍一次。'],
+        ['架起板凳拍张全家福', '你把相机搁在板凳上，按下定时键往回跑。爹的手还沾着绿漆，一把将你搂进怀里。', [-1, 0, 3, 1], '家里每年都照着那张照片站位。爹的手搭在你肩上，一年比一年轻了。']
+      ]],
+      ['网吧的倒计时', '车站旁开了家网吧，一小时要十块。暑假快完了，阿禾要去外地念书。你俩凑了最后一小时的机费，屏幕右上角开始倒数。', [
+        ['照着杂志写第一个网页', '你续了半小时，才让“欢迎来江湾”六个字在屏幕上滚起来。阿禾拿笔抄下了网址。', [-1, 3, 0, -1], '有人循着那张简陋的网页找到了渡口街，想请你把老家的风景也放到网上。'],
+        ['替车站小卖部打价目表', '你用两根手指敲完四十多行字。老板给了现钱，你抬头时，阿禾已独自走去候车。', [2, 1, -1, 0], '小卖部那张塑封价目表用了好多年，只有汽水的价格被圆珠笔改了三回。'],
+        ['给两个人各注册一个邮箱', '你们加钱把告别信打完，隔着一台电脑，等着对方收信。阿禾在信末画了条小鱼。', [-1, 0, 3, 1], '这些年阿禾换过四次住处，邮箱一直没变。每封信末尾，都游着一条小鱼。']
+      ]],
+      ['第一笔网店订单', '娘用旧帆布缝的挎包被人贴上了论坛。有人留言想买二十只，后天就要发货。家里只有一台缝纫机，娘正揉着发酸的手腕。', [
+        ['先做三只样包，拍细节图', '你买来白布搭景，把每道针脚都拍清楚。大单没谈成，倒有人写信来问怎么拍商品。', [-2, 4, 0, -1], '那组三张细节图被印进了夜校教材，示范在一扇朝北的窗前怎么拍出好光线。'],
+        ['找裁缝分工，连夜发货', '你跑遍半条街凑齐人手，压着末班邮车交了货。头笔货款到账时，你在柜台边睡着了。', [4, 1, 0, -2], '那批包里有一只缝歪了背带。买家寄来照片，说背着它走过了七个省。'],
+        ['关掉电脑，带娘去泡温泉', '你婉拒了订单，买了两张郊外温泉的票。娘泡在热水里，跟你说起年轻时学裁缝的事。', [-2, 0, 3, 3], '娘把旧纸样理成一本册子交给你，头一页画着那年温泉门口的两双拖鞋。']
+      ]],
+      ['旧门牌的最后一天', '明天起渡口街要换新门牌，蓝底白字的铁牌子全得摘下来。阿禾发来一条语音，问你还记不记得小时候背过的那些门牌号。', [
+        ['拍下整条街，拼成长卷', '你挨家敲门，借了梯子拍屋檐。凌晨三点，电脑屏幕里终于铺开了一整条渡口街。', [-2, 4, 1, -2], '小学把长卷挂在走廊里。孩子们最爱趴在墙上，找各自爹娘小时候的家。'],
+        ['接单定做老门牌钥匙扣', '你找来做搪瓷的师傅，跑了三趟打样。头批钥匙扣卖光了，最远的一只寄去了海岛。', [4, 1, 0, -2], '有个老街坊回乡探亲，行李箱上还挂着你做的小门牌，蓝漆都磨白了。'],
+        ['约老邻居照一张合影', '你给外地赶回来的人买了车票。快门响时大家都朝上看，二楼的婆婆刚推开窗。', [-2, 0, 4, 1], '阿禾每年都把合影发到街坊群里，二楼那扇窗下，渐渐多了好几张小脸。']
+      ]]
+    ]
+  }
+});
+
+</script>
+<script>
+Object.assign(eras, {
+  1990: {
+    label: '绿皮慢车',
+    intro: '每天傍晚，总有一趟车开往南方。这回轮到你上车了吗？',
+    scenes: [
+      ['站台上那条白线', '暑假，舅舅在江湾站卖茶叶蛋。你跟阿禾天天趴在栏杆上猜旅客从哪来。开学前的最后一个下午，舅舅把小推车留给你们照看。', [
+        ['画一张从车站到码头的地图', '你买来彩笔，沿途走了两个来回。几个拖大箱子的乘客照你的图，绕开了九十级台阶。', [-1, 3, 0, -1], '候车室墙上多了一块指路牌。你一眼认出那条绕远却省力的路。'],
+        ['把碎壳的蛋剥好夹进烧饼', '你找隔壁摊赊了十个烧饼。南下的车还没开，连平常卖不掉的碎壳蛋也卖完了。', [2, 1, 0, -1], '舅舅把招牌换成了“赶车烧饼”。他说挣头不大，可从来没剩过。'],
+        ['陪迷路的小孩等家里人', '你和阿禾请广播站找人，轮着给孩子讲笑话。等他扑进妈妈怀里，茶叶蛋已经凉透了。', [0, 0, 3, -1], '每年暑假，舅舅都收到一箱南方的荔枝。寄件人的字迹从铅笔变成了钢笔。']
+      ]],
+      ['下铺还是站票', '阿禾托亲戚在南方问到两份暑期工，车程二十小时。你手里的钱刚够买一张卧铺，县里电脑城的装机班也在今晚截止报名。', [
+        ['退掉行程，报电脑装机班', '学费花掉了车钱。第三次按下电源键，屏幕终于亮了，风扇吹得你一脸灰。', [-2, 4, 0, -1], '那台拼起来的旧电脑几经转手，如今还在舅舅店里管着每天的进货账。'],
+        ['买站票，把差价留作饭钱', '你俩轮流坐在行李桶上打盹。两个月后拿到工钱，你只舍得给回程补了一张硬座。', [4, 1, 0, -2], '当年领你进仓库的班长发来消息，说有批货要走水路，想起你家就在江边。'],
+        ['把卧铺让给刚出院的外婆', '你跟去南方探亲的外婆换了票。硬座上熬了一夜，天亮时她来给你送剥好的橘子。', [-3, 0, 4, 1], '外婆的铁盒里藏着一张卧铺票。背面记着沿途地名，最后三个字是“海真大”。']
+      ]],
+      ['一小时到省城', '江湾通了快车，省城的客人能来吃顿午饭再回去。阿禾发来一张空白表格，想趁周末试一趟小生意。你只有两个周日能帮忙。', [
+        ['给老街做一份手机导览', '你包了两天的船去录沿岸方言。导览上线那晚，听得最多的一段竟是码头的讨价声。', [-2, 4, 0, -1], '渡口改造后，一位远在国外的船工常来听那段录音。他说里头有他爹的声音。'],
+        ['凑满一车人做周末接送', '你垫了包车钱，挨家谈好午饭价。两趟满座，扣完车费还赚到一台新手机的钱。', [4, 1, 0, -2], '第一车客人把你的号码传给了同事。每到油菜花开，来电就比往常多几通。'],
+        ['陪爹娘第一次坐快车', '你给三人买了往返票。爹特意带着老式搪瓷缸，水还没晾凉，列车就进了省城。', [-2, 0, 3, 2], '爹总嫌那趟车太快。后来你才听娘说，他原本准备了一路的话想跟你讲。']
+      ]],
+      ['旧候车室招租', '老站搬走，候车室要拆成小铺。承租的人请你帮忙，想在动工前办场周末旧物集。地上堆着一排长椅，木头已被坐得发亮。', [
+        ['把长椅改成能收起的摊台', '你报废了两套合页，终于让椅背平平翻过来。收摊后往回一扣，还能坐下歇脚。', [-2, 4, 0, -2], '江湾好几个菜场都用上了这种摊台。第一张却还留着你锯歪的一道斜边。'],
+        ['包下行李房卖寄存和配送', '你搬来秤和纸箱，按件收钱。两天送出三百多个包裹，胳膊酸得连筷子都夹不稳。', [4, 1, 0, -2], '当年替你送件的骑手开了货运站，墙上还贴着你手写的第一张价目表。'],
+        ['留一排长椅请老站工吃饭', '你自掏腰包摆了两桌。退休的报站员端起茶杯，像当年一样喊了一声“江湾到了”。', [-2, 0, 4, 1], '老站工们年年回来聚。请帖上不写开席时间，只写那趟慢车当年的到站时刻。']
+      ]]
+    ]
+  },
+  2000: {
+    label: '夜市烧烤摊',
+    intro: '梅姨把一把竹签交到你手上。江湾的夜晚，能值多少钱？',
+    scenes: [
+      ['第一把烤串', '世界杯的夏夜，渡口街支起大电视。隔壁梅姨的烤摊忙得转不开身，塞给你一把竹签。阿禾在最前排替你占好了看球的座位。', [
+        ['跟梅姨学给茄子调蒜汁', '你剥蒜剥到指尖发辣。第三盘端出去，客人拿馒头把锡纸上的汁都蘸干净了。', [0, 3, 0, -1], '梅姨翻出那年的调料本。蒜汁那一页，你画了三只小勺，旁边还沾着油。'],
+        ['给等串的人卖冰酸梅汤', '你用竹签记数，跑回铺子取了五趟冰。梅姨照约分你零钱，散场才知道谁赢了球。', [2, 1, 0, -1], '梅姨每到夏天还用竹签算饮料钱，来帮忙的小孩都知道这办法是你想的。'],
+        ['用零花钱请阿禾吃一盘', '你端着烤年糕挤进前排。进球时阿禾跳得太高，额头沾上一块甜酱，你俩笑到终场。', [-1, 0, 3, 1], '又一个看球的夏天到了。阿禾端来烤年糕，特意把甜酱搁得离你远远的。']
+      ]],
+      ['突然火了十五秒', '阿禾拍了段梅姨抛饼的视频，一觉醒来，评论里全在问地址。隔壁商场愿意出钱请你俩拍一条，但梅姨说今晚光老客就招呼不过来。', [
+        ['借稳定器拍一条学徒日记', '你搭上两天租金，拍下凌晨备菜的全过程。片子没火，倒有几家小店来问剪辑怎么学。', [-2, 4, 0, -1], '一位当年的观众发来照片。他照着片子里的顺序备菜，终于独自撑起一个摊。'],
+        ['接下商场的周末拍摄', '你俩把样片改到第四版才收到尾款。钱一人一半，梅姨那边的消息却攒了整整两屏。', [4, 1, -1, -2], '当年催你俩改片的经理换了工作。新店开业，他第一个想找的还是你们。'],
+        ['收起手机，替梅姨排号', '你买来小票本，让等位的客人先去江边散步。忙到打烊，梅姨留了两串最嫩的肉。', [-1, 1, 3, -1], '摊上还挂着那本用完的号码簿。最后一页写着“收摊，给两个娃娃留饭”。']
+      ]],
+      ['一份外卖的路程', '梅姨试着送外卖，烤饼一进纸袋就被热气闷软。写字楼有人想订三十份夜宵，试吃的那份却只得了两颗星。明晚还接不接？', [
+        ['买三种餐盒，挨个试送', '你骑车绕街三圈，每十分钟拆一只盒子。最后胜出的却是最便宜的那款，多打了六个孔。', [-2, 4, 0, -1], '新来的学徒给餐盒开孔，照旧数到六。梅姨连你当时骑的路线都记得。'],
+        ['改卖饭盒，谈一周团餐', '你算好荤素和路费，拿烤肉饭换下了饼。连送七晚，第一笔分红够换一辆电动车。', [4, 1, 0, -2], '那家公司的员工后来各奔东西。有人路过江湾，还会专程来找那盒加辣的饭。'],
+        ['退订金，陪梅姨早收一次摊', '你把备好的菜分给街坊，拉梅姨去江边吹风。她说摆摊二十年，头一次赶上看落日。', [-2, 0, 3, 3], '梅姨给自己定了条规矩，每周三早收摊。江堤上如今多了一群陪她散步的人。']
+      ]],
+      ['无人餐车试用期', '江湾夜市引进一批自动餐车，能照着师傅的手法翻串。试用到周末就结束了，梅姨打算歇一阵，问你愿不愿意再帮她做一次决定。', [
+        ['教餐车认火候，留下配方', '你买了十斤不同厚薄的肉反复试烤。机器终于认得焦边，碰上大风却还得有人看着。', [-2, 4, 0, -2], '梅姨带徒弟时，常把餐车调到大风模式。她说总得教人几样机器还不会的。'],
+        ['跟阿禾合租餐车跑夜班', '你们轮着往港区送热食，赶上三班工人交接。租金提前挣了回来，白天却困得睁不开眼。', [4, 1, 0, -2], '港区那条路上后来添了夜班食堂。菜单第一行，还是你们餐车卖得最好的烤饼。'],
+        ['办一场告别夜，请老客掌勺', '你包下最后一晚的食材，让梅姨坐着等上菜。第一串烤焦了，她却连说了三声好吃。', [-3, 0, 4, 2], '每年到了这天，总有老客给梅姨送一盘亲手烤的菜。有一串照例要烤焦。']
+      ]]
+    ]
+  }
+});
+
+</script>
+<script>
+Object.assign(eras, {
+  2010: {
+    label: '十秒钟的江湾',
+    intro: '如果只能留住渡口的十秒钟，你最想记住谁的声音？',
+    scenes: [
+      ['有声的明信片', '老师让大家给远方的笔友寄一张有声的明信片，只能录十秒。你和阿禾趴在渡口的栏杆上，底下的江水一阵比一阵响。', [
+        ['学着把清晨剪成十秒', '你对着屏幕剪到天黑。十秒里，卖豆浆的刚收声，船笛就响了。', [0, 2, 0, -1], '初中班主任还留着你剪的那段声音。她说，搬去北方以后常听。'],
+        ['把船笛做成闹铃卖给同学', '五个人凑钱买了你的闹铃。你忙着挨个教他们怎么用，误了晚饭。', [1, 1, 0, -1], '当年买闹铃的同桌说，直到今天，一听见船笛就以为要迟到。'],
+        ['留下阿禾笑场的那一遍', '阿禾刚喊完「上船喽」，就被一只大白鹅追得满街跑。你笑得手直抖。', [0, 0, 2, 1], '阿禾十八岁的第一个愿望是删掉那段鹅叫，第二个是再听一遍。']
+      ]],
+      ['地图上少了一站', '暑假，渡口招人给新装的语音导航挑错。你把地图放到最大，也找不到外公常说的月牙滩。他拿手指蘸了茶水，在桌上画了个弯。', [
+        ['去跟测绘员学画河道', '你花钱买了双高筒靴，跟着师傅走了一个月的泥滩，学会了看水位。', [-1, 3, 0, -1], '一位实习生来信问你，旧图上那条虚线，是不是退潮才走得通的小路。'],
+        ['带游客去找消失的地名', '你接了四趟带路的活。手里的钱够买新手机了，嗓子也哑了三天。', [3, 0, 0, -2], '当年跟你走过泥滩的游客寄来一本游记，扉页写着「送给小向导」。'],
+        ['跟外公坐一下午等退潮', '你错过了招工的末班车。暮色里，水面露出一弯细细的银月亮。', [0, 0, 2, 1], '外公画在桌上的月牙早干了，你却能凭记忆一笔画出那段江岸。']
+      ]],
+      ['唱错的半句戏', '街坊送来一盒发霉的旧磁带，里面是早已散伙的渡口戏班。修复软件补齐了一段唱腔，老鼓手听完直摇头，说词儿不对。', [
+        ['租台老机器重读磁带', '你换了三次磁头，终于听清半句。原来唱戏的人忘了词，正在小声问台下。', [-2, 3, 0, -1], '那半句忘词的录音进了市里的声音档案，标签上端端正正写着你的名字。'],
+        ['接下整箱磁带的转录生意', '你按盒收钱，破损处一律留白。交货那天，多出来的纸箱堆满了楼道。', [4, 1, 0, -2], '街坊又送来两盒磁带，盒盖上贴着你当年手写的价目表，纸都黄了。'],
+        ['请老班底回来再唱一场', '你包下小茶楼，没凑齐人。老鼓手却敲着碗，把缺席的三个人都唱了一遍。', [-2, 1, 3, 0], '每逢中秋，老鼓手都会给你发一段敲碗声。听到第三下，你就能接着唱。']
+      ]],
+      ['最后一班早渡', '新桥通车，老渡船往后只在周末载客。阿禾从广播室探出头，把最后一班早渡的开场留给你。巧了，又是十秒钟。', [
+        ['给两岸各录五秒晨声', '你雇了条小船去对岸。两段声音拼在一起，像是隔江的两家人碰了杯。', [-1, 3, 0, -1], '桥头的孩子拿你录的十秒钟打赌，看谁先听出哪一边是江湾。'],
+        ['替沿街小店做一段联播', '六家店凑了钱。你念得飞快，还是把自家的铺名挤到了下船以后。', [3, 1, -1, 0], '街上两家店已经搬走了。有人听完那段联播，还来问葱油饼在哪儿买。'],
+        ['把话筒递给开了半辈子船的人', '老船长摘了帽子，憋了九秒，只说了句「慢点儿」。满船人都应了一声。', [0, 0, 3, 1], '老船长偶尔骑车经过你家门口。隔着整条街，你们还会互相喊声「慢点儿」。']
+      ]]
+    ]
+  },
+  2020: {
+    label: '七号饭柜',
+    intro: '街角的无人饭柜里，有一格只亮灯、不收钱。谁在往里添饭？',
+    scenes: [
+      ['饿了就拿', '夜里十点，你和阿禾在街角等大人下班。送餐小车都回去了，无人饭柜的第七格还亮着。别的格子都标着价，只有这一格写着「饿了就拿」。', [
+        ['跟修柜子的陈姨学接小灯', '你搭进去一只旧手电，做了盏开门就亮的灯。阿禾把它装进了书包。', [-1, 2, 1, 0], '阿禾翻出当年的书包，拉开拉链，那颗小灯泡居然还肯亮一下。'],
+        ['在饭柜旁摆个小凉茶摊', '你跑了六趟楼梯给茶壶添冰。最后卖掉八杯，挣够了两张电影票。', [1, 1, 0, -1], '有个夜班司机还记得你的凉茶。他说那是他喝过冰最多的一杯。'],
+        ['和阿禾往里放两个热馒头', '你花掉明早的零用钱，买了两个豆沙馒头。走出好远，还回头看了两次。', [-1, 0, 2, 1], '阿禾一直保守着那个秘密。那天拿走馒头的，其实是刚丢了饭卡的自家哥哥。']
+      ]],
+      ['锅底下的账本', '毕业那晚，饭柜停电。你给陈姨搬备用炉，翻出一本捐饭簿。七号格一直靠街坊轮流补货，捐得最多的几位，早年都吃过这里的免费饭。', [
+        ['学做停电也能保温的饭箱', '你搭进去几块隔热板。第三次试验，清早揭开盖子，粥还冒着热气。', [-2, 3, 0, -1], '码头早餐摊的饭箱一字排开，箱把上都刻着你当年画歪了的小太阳。'],
+        ['骑车替各家送积压的晚餐', '你把三十份饭赶在凉透前送了出去。拿到跑腿费时，两条腿都在抖。', [3, 0, 1, -2], '那晚最后一单的收件人如今管着车队，仍记得你把热汤护在怀里。'],
+        ['守在炉子旁陪陈姨分饭', '错过了毕业聚餐。天快亮时，同学们拎着剩下的半个蛋糕来找你。', [0, 0, 3, -1], '同学聚会时，大家总爱把蛋糕切走一半，给还在上夜班的人留着。']
+      ]],
+      ['少算的十三份', '街上的饭柜改成按预订单备餐。阿禾带你去看码头新来的夜班工友，十三个人从冷库出来，刚摘下厚手套，屏幕上的订餐时间就过了。', [
+        ['做个戴手套也能按的订饭键', '你买来几个大按钮，蹲在冷库门口试了三夜。最后，红键订饭，绿键加辣。', [-2, 4, 0, -1], '码头换了两轮设备，工友们只提了一个要求，那个加辣的绿键得留着。'],
+        ['接下十三份夜宵的长期订单', '你谈下团购价，自己送头一个月。账面很漂亮，早上却常在公交车上坐过站。', [4, 1, 0, -2], '那十三个老客户凑钱给你寄了个小枕头，上面绣着「到站叫我」。'],
+        ['跟工友轮流搭伙做饭', '你添了口大锅。每人教一道家乡菜，轮到阿禾，端上来的是一盆糖拌番茄。', [-1, 1, 3, 0], '工友各自搬了家，十三道菜的手写菜单却还在传，纸角都沾着辣油。']
+      ]],
+      ['夜班散伙饭', '码头改用无人装卸，最后一批夜班工友要调走了。散伙饭吃到一半，陈姨递来一张招租单，饭柜后面那间小厨房正好空了出来。', [
+        ['租厨房教大家修旧家电', '你腾空灶台当工作桌。第一堂课只来了两个人，带了十一台电饭锅。', [-3, 3, 2, -1], '有位学员寄来新修理铺的开张照，柜台上摆着那天唯一没修好的锅。'],
+        ['改成给早班客送饭的档口', '你和早点铺合伙试卖三个月。净赚了一笔，代价是每天凌晨三点就得起床。', [4, 0, -1, -2], '赶头班船的人还管那条小巷叫「三点巷」，说天没亮就能闻着你的葱香。'],
+        ['给夜班工友留张随时能坐的桌', '你和阿禾凑了几个月租金。桌上摆着一摞碗，谁路过都可以进来添双筷子。', [-2, 0, 3, 1], '散伙那天的十三个人终于又坐齐了。有人从衣兜里掏出一本新的捐饭簿。']
+      ]]
+    ]
+  }
+});
+
+</script>
+<script>
+Object.assign(localEvents, {
+  foshan: [
+    [
+      ['醒狮眨了眼', '渡口街的醒狮队缺个帮手。你和阿禾挤进祠堂前的空地，刚好看见狮头冲你眨了一只眼，另一只怎么也合不上。', [
+        ['跟师傅拆开狮头瞧瞧', '你捋顺了藏在竹篾里的细绳，手上也磨出了两个泡。', [0, 2, 0, -1], '端午前师傅递给你一把新钳子，说小狮头交给你了。'],
+        ['替狮队跑腿换碗糖水', '你来回跑了四家铺子才找到合适的线，领到一小袋辛苦钱。', [1, 0, 0, -1], '当年那家线铺搬了，老板见你还叫你「飞毛腿」。'],
+        ['和阿禾给独眼狮编段戏', '阿禾演一只嚣张的蚊子。狮子一挤眼，全场都笑了。', [0, 1, 2, 0], '新进队的小孩还在演那只蚊子，翅膀比阿禾当年的大一倍。']
+      ]],
+      ['石湾的泥猫', '石湾做陶的梁叔带来一团剩泥，说窑里还能挤下几件小东西。阿禾盯着墙头睡觉的花猫，问你想不想试试。', [
+        ['买支竹刀刻出猫胡子', '胡子烧断了两根，梁叔教你下回把细线刻在脸上。', [-1, 2, 0, 0], '你在梁叔的架子上认出了自己的猫，断胡子的地方落满了灰。'],
+        ['捏一排猫爪当筷子架', '茶楼老板挑了四只，说下回泥巴里可别再藏指甲印了。', [1, 1, 0, -1], '重去茶楼，阿禾翻过筷子架，一眼就找到了那道指甲印。'],
+        ['照着街坊的猫捏一窝', '你们忘了吃点心。天黑时，每户人家都来认领自家的猫。', [0, 0, 3, -1], '搬走的街坊寄来照片，泥猫稳稳蹲在新家的窗台上。']
+      ]]
+    ],
+    [
+      ['茶楼头一笼', '你回渡口街喝早茶，碰上茶楼换炉子，头一笼虾饺全裂了皮。掌柜把围裙往桌上一搁，说谁有办法都来试试。', [
+        ['跟点心师傅试三锅面', '你买了新粉，烫坏一团又一团，最后一笼透出了虾仁的粉红。', [-1, 3, 0, -1], '师傅请你来试新点心，特意留了个位置，让你从蒸笼边看火。'],
+        ['把破皮虾饺另配成汤', '你与掌柜讲好分账，第一锅卖给了赶着去开铺的街坊。', [2, 1, 0, -1], '茶楼的手写菜单上，那碗临时凑出来的汤已经有了自己的名字。'],
+        ['端茶安顿等位的老客', '老客们讲起这间茶楼从前的掌故。茶过三巡，谁也没催单。', [0, 0, 2, 1], '你进门时，一桌老客往旁边挪了挪，给你让出靠窗的位子。']
+      ]],
+      ['一车花砖', '石湾来的货车停在老街口。车上是退回的花砖，色号对不上，整批都要折价。阿禾翻出两块，拼成了一尾鱼。', [
+        ['向铺砖师傅讨教配色', '你按深浅给几百块砖排了个队。太阳挪过去，鱼鳞竟像动了。', [0, 2, 0, -1], '师傅寄来新铺好的院墙照片，鱼尾那里用了你排的颜色。'],
+        ['凑钱收货分给几家小铺', '你把零砖拼成小门槛，挨家上门量尺寸，最后净赚了一笔。', [3, 0, 0, -2], '一户人家来找你补砖，你一眼就认出了那批错色的货。'],
+        ['挑几块补好巷口长凳', '你和阿禾花钱买了水泥，邻居们轮着来按下一枚鱼鳞。', [-1, 1, 2, 0], '巷口那条鱼多了两颗玻璃眼睛，是放学的孩子们给安上的。']
+      ]]
+    ],
+    [
+      ['龙船借个弯', '河涌边新搭的凉棚挡住了龙船出水的路。船队想拆，卖凉茶的街坊舍不得。两边把一卷皮尺都递到了你手里。', [
+        ['试着做个能翻起的棚角', '你请五金铺打了副活页。棚角翻上去，船头刚好擦着阴影过去。', [-2, 3, 1, 0], '每到起龙船那天，凉茶摊主都会亲手把那片棚角翻起来。'],
+        ['替摊主另找半日好摊位', '你在岸上张罗起临时茶摊，忙得没顾上看船，分到一笔茶钱。', [3, 0, 0, -2], '如今这里一到划船就摆满茶桌，头一张总给你空着。'],
+        ['叫上阿禾一起抬棚子', '清晨拆，傍晚装。收工后船队给你们留了一煲热腾腾的龙船饭。', [0, 0, 3, -1], '阿禾还收着那天的大合照，你俩肩膀上都有一道红印子。']
+      ]],
+      ['秋色灯下', '渡口街要扎一盏走马灯去赶秋色巡游。老师傅想照老样子做，年轻人却想把灯里的神仙换成每天路过的人。', [
+        ['剪一圈街坊的侧影', '你熬了两晚，才剪出卖鱼叔一手扶腰、一手拎秤的神气。', [0, 3, 0, -1], '有个离乡多年的孩子指着灯里的人说，他认得爸爸扶腰的样子。'],
+        ['接单做几盏小灯笼', '你请师傅出样，自己包揽装配。巡游刚过半，样品也卖掉了。', [3, 1, 0, -2], '外地寄来一盏褪了色的小灯，买家问能不能照样再做一对。'],
+        ['请两拨人轮流讲灯里的戏', '你请大家吃了顿宵夜，最后灯里多了一位蹬三轮车的神仙。', [-1, 1, 2, 1], '老师傅逢人就说，自己年轻时也骑过灯里那样一辆三轮车。']
+      ]]
+    ]
+  ],
+  yibin: [
+    [
+      ['两江的颜色', '雨停了，阿禾拉你上岸看金沙江和岷江汇在一起。两股水的颜色隔得分明，卖冰粉的嬢嬢说，明天来看又不一样。', [
+        ['买盒水彩连画七天', '你用光了两格黄色，才调出雨后江水里带点灰的那种褐。', [-1, 2, 0, 0], '美术老师把七张画挂成一排，最小的孩子猜那是七条不同的江。'],
+        ['帮嬢嬢给游客送冰粉', '你记住了哪级台阶最好走，收摊时领了工钱，还剩半碗冰粉。', [1, 0, 1, -1], '新来的小帮工跑上台阶，脚下的路线跟你当年一模一样。'],
+        ['和阿禾坐到水色混在一起', '一艘大船过去，浪头把界线揉散了。你们分吃了兜里最后一颗糖。', [0, 0, 1, 2], '阿禾在信里画了两道并排的波浪，说见到大江就想起那颗糖。']
+      ]],
+      ['竹哨的尾音', '渡口街赶场，卖竹筐的老师傅在摊后削小竹哨。你照着吹了一口，响声倒不小，尾巴却像只打喷嚏的麻雀。', [
+        ['跟师傅练着磨哨口', '你把竹片磨得比指甲还薄。第一声清亮的鸟叫把阿禾吓了一跳。', [0, 2, 0, -1], '师傅赶场时带来一截好竹子，还记得你嫌旧哨子尾音发颤。'],
+        ['在摊前吹哨招徕客人', '你靠那声怪叫卖出了好几支哨子。分到零钱时嗓子已经哑了。', [1, 1, 0, -1], '再赶场，你听见两个小孩比着吹那声麻雀喷嚏，谁也不服谁。'],
+        ['买一对竹哨约好暗号', '你和阿禾约定，短短长是出来玩，长长短是快回家吃饭。', [-1, 0, 2, 1], '傍晚，楼下突然传来两短一长。你探出头，阿禾果然在笑。']
+      ]]
+    ],
+    [
+      ['燃面的最后一勺', '天刚亮，街口的燃面摊已经摆满了碗。师傅急着送家里人上车，留下满案的芽菜碎和花生末，请你帮忙照看一阵。', [
+        ['跟帮厨学抖干面条', '第一碗湿了，第二碗坨了。到第十碗，面条终于根根裹上红油。', [0, 3, 0, -1], '师傅见你进门，递过来的头一样东西还是那把竹笊篱。'],
+        ['接下码头的十份早饭', '你把调料分装，赶到江边再拌。十碗面全卖了个干净，分了红。', [3, 0, 0, -2], '有船工还记得你拎着两个大篮子跑下长坡的样子。'],
+        ['自掏腰包请等车的人吃面', '你请几位赶早车的老人先坐下。他们给你讲了一路上游的小镇。', [-1, 0, 3, 0], '有人托班车司机捎来一袋新花生，纸条上写着「抵那碗面」。']
+      ]],
+      ['春茶赶雨', '你回宜宾那几天，山上的春茶刚好开采。午后乌云压过山脊，阿禾家亲戚送来的两大篓鲜叶，连摊开的地方都没找到。', [
+        ['借竹匾跟制茶人学摊青', '你守着竹匾调了几回厚薄。雷声过去，屋里渐渐有了清香。', [0, 2, 1, -1], '制茶人送你一小罐早茶，盖子里夹着一张你记过的摊叶时刻表。'],
+        ['替两家茶铺凑车接货', '你把原本要跑两趟的货凑成一车，拿到车费差价，午饭拖到了傍晚。', [3, 1, 0, -2], '两家茶铺至今还合着叫车，每到春天，总给你留一包新茶。'],
+        ['腾出客厅给大家躲雨', '你卷起地毯，泡了壶老茶。屋里挤满了人，一下午没谁舍得走。', [-1, 0, 2, 2], '阿禾说那天漏带的一把伞，已经在亲戚家门后替你留了两年。']
+      ]]
+    ],
+    [
+      ['坡坎上的菜篮', '老街半坡的菜市挪到了江边。下去容易，提着菜走上来难。你刚拎着两把青菜歇脚，就看见陈婆婆坐在第三级台阶上。', [
+        ['找木匠改辆爬坡小推车', '试过几套轮子，终于能把菜稳稳拉上去。陈婆婆又加了两块豆腐。', [-2, 3, 1, 0], '老街有了第三辆同样的车，连放豆腐的小格子都照着你的留了。'],
+        ['把整条街的买菜单凑起来', '你每天收一点跑腿钱，一头挑葱一头挑蒜，连鞋底都走薄了。', [3, 0, 1, -2], '清早有人敲门问菜价，开口还是你定的老规矩，三家起送。'],
+        ['陪她慢慢走完这段坡', '一路歇了五回。她指给你看，哪户桂花开得早，哪家狗只吓生人。', [0, 0, 2, 1], '桂花一开，陈婆婆就搬张小凳坐在半坡，招呼你来歇脚。']
+      ]],
+      ['江边的旧船板', '一条退下来的老木船在江边拆板。阿禾认出船舷上的一道刻痕，小时候，街坊常领着孩子来这条船边量身高。', [
+        ['学着给老木头补缝', '你用木屑调胶，把裂口一点点填平。只有那几道刻痕，特意绕开了。', [-1, 3, 0, 0], '新做的长凳被人摸得发亮，手指划过去，还是能摸到那几道小沟。'],
+        ['替船主把余料配给木工铺', '你挨块量好板材，给三家铺子分了货，靠着这趟辛苦拿到佣金。', [3, 1, 0, -2], '老木工请你看他新做的饭桌。桌子底下，还依稀看得到船号。'],
+        ['喊老街坊来认领身高线', '你们吵了半天也没分清谁高谁矮，最后索性背靠背又量了一遍。', [0, 0, 3, 1], '阿禾带着新照片来找你，原来当年最高的那位偷偷踮了脚。']
+      ]]
+    ]
+  ],
+  suzhou: [
+    [
+      ['桥洞里的评弹', '沿河的茶馆开着窗，你和阿禾坐在石桥边听评弹。船一过，最要紧的半句话就被水声盖住了，急得你俩直挠头。', [
+        ['到后台请教师傅怎么收尾', '师傅先教你学一声开门响。你试了几十回，竟真有人回头看门。', [0, 2, 0, -1], '师傅又说起那段书，敲到开门那一下，特意朝你这边眨了眨眼。'],
+        ['给茶馆叠毛巾赚听书钱', '你把一摞毛巾叠得方方正正，领到几枚硬币，还蹭了半场书。', [1, 0, 1, -1], '端茶的小伙子接过你叠的毛巾，笑说老板也教过他这个折法。'],
+        ['同阿禾各编一个结局', '你说船上藏着一箱银子，阿禾认定里面全是刚蒸好的糕团。', [0, 1, 2, 0], '正经结局你早忘了，阿禾却连那箱糕团是什么馅都记得。']
+      ]],
+      ['桂花落在书里', '弄堂里下了一场桂花雨。隔壁婆婆在树下铺开白布，阿禾拿着一本厚字典来找你，翻开一页，里面躺着去年的秋天。', [
+        ['试着把桂花压进纸浆', '你买来细纱网，晾坏两张纸。第三张透着光，能看清花瓣的筋。', [-1, 2, 0, 0], '你做的那张花纸被裱进了灯罩，夜里一亮，满屋都是小星星。'],
+        ['给糕团铺送干净的花', '你在树下挑了半天的碎叶。老板称完花，往你手心放了几枚零钱。', [1, 1, 0, -1], '老板还给你留着那只浅竹篮，提手上的红绳已经晒成了粉色。'],
+        ['陪婆婆熬一小罐糖桂花', '你负责搅，她负责尝。最后一人一碗鸡头米，坐在门槛上慢慢吃。', [0, 0, 2, 1], '秋天刚到，门把上就挂了一小罐糖桂花，盖子还是拧得那么紧。']
+      ]]
+    ],
+    [
+      ['绣绷上的猫', '回渡口街取衣裳，绣坊里几个人正围着一只猫发愁。客人要绣它睡醒时的样子，可这位主顾一进门就睡得四脚朝天。', [
+        ['向绣娘学劈丝绣猫毛', '你花了半天才把丝线劈匀，绣出来的第一撮毛还有点像胡茬。', [0, 3, 0, -1], '绣娘把那块练手的布翻了出来，指给新徒弟看哪一针拐对了弯。'],
+        ['替绣坊接几单小猫香囊', '你捧着样品跑了几条巷子，谈妥了工钱和交期，分到第一笔介绍费。', [3, 1, 0, -2], '在城外的早市，你认出了那批小猫香囊，耳朵上都少了个针脚。'],
+        ['陪阿禾守到猫自己醒来', '你们在门口吃完一包松子。猫睁开一只眼，先把爪子搭在阿禾手上。', [-1, 0, 2, 2], '阿禾捎来的新年贺卡上，画着一只搭在手背上的小白爪。']
+      ]],
+      ['雨巷里的一船书', '旧书店搬家，船刚靠埠头就落了雨。店主把几箱受潮的书搬进廊下，最上面那本摊开来，竟是手绘的苏州桥谱。', [
+        ['花钱请装裱师傅教你救书', '你夹纸吸潮，逐页压平。封底那座洇开的桥，终于能看清名字了。', [-2, 3, 0, 0], '店主寄来一张桥的拓片，说照着你救下的书，找到了那座小桥。'],
+        ['在廊下办场雨天旧书市', '你按品相标价，替店主卖空了两只箱子，分到的酬劳够吃几顿好面。', [3, 1, 0, -1], '那位一口气买了七本旧书的客人，如今也在河边开了家小书店。'],
+        ['喊街坊来把书接力搬进屋', '十几双手从埠头一路排到店里。雨停时，屋里多了场热闹的读书会。', [0, 0, 3, -1], '读书会搬了三回地方，桌上还放着第一天接力传进屋的那本书。']
+      ]]
+    ],
+    [
+      ['花窗借景', '老街一处小院要翻修。墙上那扇漏窗正好框住邻家一枝石榴，偏偏新砌的灶台也要用这面墙。主人请你过去拿拿主意。', [
+        ['照着旧窗另画一扇小的', '你买了木条做样，蹲下站起试了半天，终于让坐着的人也能赏花。', [-2, 3, 1, 0], '主人寄来一张饭桌边拍的照片，窗子正中间垂着一颗裂嘴的石榴。'],
+        ['找旧料铺寄卖拆下的窗格', '你挨家问过尺寸，帮老窗找到了新院子。收下谢礼，墙也砌上了。', [3, 1, -1, -1], '路过城南一间茶室，你从熟悉的花格里看见了一株陌生的芭蕉。'],
+        ['约两家人一起挪灶台', '邻居腾出半间杂物房。你们抬了一天砖，晚上就着花影吃了顿面。', [0, 0, 3, -1], '石榴又熟时，两户人家各送来一半，合起来正好是同一颗。']
+      ]],
+      ['一桌时令面', '阿禾约了老街坊来河边吃面。面馆老板列了张浇头单，大家从枫镇大肉争到三虾，眼看着午市就要收摊。', [
+        ['进后厨学拆一碟虾仁', '你耐着性子把虾籽另收一碗。等师傅点头，一桌人已喝完两壶茶。', [0, 3, 0, -1], '老师傅把自己那把小竹匙送了你，说再没有第二个人肯坐那么久。'],
+        ['说服老板试卖双浇小碗面', '你忙着给邻桌介绍新吃法。老板卖完最后一份，给你包了个红包。', [2, 1, 0, -1], '面馆换了招牌，靠门的黑板上还写着你起的菜名「两全其美」。'],
+        ['每样点一碟摆在桌心', '你补了差价。几双筷子飞来飞去，最后一块肉分成了六小块。', [-1, 0, 3, 1], '阿禾来信约你吃面，信里夹着一张画了六道分割线的大肉图。']
+      ]]
+    ]
+  ]
+});
+
+</script>
+<script>
+Object.assign(localEvents, {
+  harbin: [
+    [
+      ['裂了一道的冰灯', '松花江边的冰灯要点亮了，渡口街送来的那盏偏偏裂了道缝。阿禾捧着半边冰月亮，师傅说离天黑还有半小时。', [
+        ['跟师傅学拿雪糊缝', '你摘下手套把雪压实。灯一亮，月亮上多了一条小山脉。', [0, 2, 0, -1], '师傅今年给你留了个位置，专管给冰山添几座雪峰。'],
+        ['买张红纸剪成窗花', '红纸贴上冰面就冻住了。远远看去，像月亮里开了朵牡丹。', [-1, 2, 1, 0], '街坊认出你的剪纸，托你给新开的饺子馆剪一整面窗。'],
+        ['和阿禾各抱一半去排队', '你俩把冰灯隔着小路摆好。孩子们从两瓣月亮之间钻了过去。', [0, 0, 2, 1], '今年入口又被摆成两弯月牙，阿禾说你们已经得弯腰过了。']
+      ]],
+      ['琴盒里的一枚纽扣', '中央大街上，拉手风琴的大爷收摊时，琴盒里躺着一枚像糖一样的黄纽扣。一个外地小孩捂着大衣领，正要跟团上车。', [
+        ['追上去问问小孩', '你跑掉了一只鞋。小孩把纽扣按回领口，妈妈替你系好鞋带。', [0, 0, 2, -1], '大爷每逢看见你还会拉那段快板，说你当年正好踩着拍子跑。'],
+        ['学着用琴给纽扣编支曲', '大爷教你按了三个音。你反复拉，终于听出纽扣滚落的动静。', [0, 2, 0, -1], '学校排小戏缺一段配乐，你把那三个音接成了一支圆舞曲。'],
+        ['买根线把它缝上琴带', '你买来针线，跟大爷补好快断的琴带。黄纽扣正好扣住断口。', [-1, 1, 1, 0], '琴带换成了新的，黄纽扣又被大爷一针一线缝了上去。']
+      ]]
+    ],
+    [
+      ['开江后的头班船', '松花江的轮渡复航了。卖明信片的阿姨想添几张新景，问你能不能赶在天刚亮时，把码头上那股热乎气拍下来。', [
+        ['借相机蹲守第一缕光', '你等了三个早晨。最后选的是一只伸出船窗，替人接包的手。', [-1, 3, 0, -2], '有人带着明信片来找手的主人，认出了那截自己织的袖口。'],
+        ['跟拍来往乘客收点工钱', '你把价钱写在纸板上，忙着记地址，一直忙到太阳晒红了脸。', [3, 1, 0, -2], '码头小店还替你存着一沓回信，最厚的一封装着五张全家福。'],
+        ['陪阿姨坐一趟往返船', '阿姨把摊子一收，说自己卖了十年江景，还是头回从江心看家。', [0, 0, 2, 1], '你回家路过码头，阿姨招呼你看摊上那张从江心画的街景。']
+      ]],
+      ['暖气管里的口哨', '哈尔滨头一场雪刚落，老院的暖气管就唱起了高音。楼里请来维修班，师傅缺个认路的，楼下旅店也在招人搬被子。', [
+        ['跟维修班跑一遍楼道', '你把十几处拐弯画在纸背上，总算看懂了整栋楼的管线。', [0, 2, 1, -1], '楼里又要换管，师傅带来的图纸上还留着你画的那只小猫。'],
+        ['去旅店接下搬运的活', '你一趟趟搬上楼，工钱到手时，肩头还沾着几片鹅绒。', [2, 0, 0, -2], '老板来信请你介绍个帮手，特意写明这回装了电梯。'],
+        ['给等上门的邻居煮锅汤', '一锅酸菜汤分到最后只剩半碗。你端起来，里头多了两块肉。', [-1, 0, 3, 1], '初雪那天，老院各家轮流端来一道菜，说是该把锅还你了。']
+      ]]
+    ],
+    [
+      ['老道外的半扇门', '老道外一处院子要翻修。木工从库房拖出半扇雕花门，花纹眼熟得很。街坊争着认门，院子主人问你愿不愿搭把手。', [
+        ['对着老照片补齐木花', '你赔进去几个周末和一套刻刀，终于刻出一对衔葡萄的松鼠。', [-2, 3, 1, -1], '一位木工学徒领你去看他修的窗，窗角也藏着一对松鼠。'],
+        ['接下清点旧料的活', '你把梁、砖、窗框挨个编号卖给旧料铺，留下了那扇没人认领的门。', [3, 1, 0, -2], '旧料铺寄来十几张小票，你顺着编号找齐了散在各家的窗框。'],
+        ['请老住户来认门讲故事', '十几户人家挤在院里，才知道当年一整排门都出自同一个师傅。', [0, 0, 3, -1], '院里添了一张长凳，每到周末就有人来等着听老房子的故事。']
+      ]],
+      ['一炉没卖完的列巴', '道里一家老面包房要换炉子。老师傅说最后这炉大列巴发得太好，个个大出半圈，装不进纸袋。门口的雪越下越密。', [
+        ['跟老师傅学看火候', '师傅让你闭着眼听面包出炉时的声响。细细密密，像冰面开春。', [0, 2, 1, -1], '新炉子上多了个计时器，师傅还是习惯关掉它，跟你一起听。'],
+        ['切片包好送去值夜班的店', '你逐家问过才送，雪地里跑了一圈，换回一兜零钱和两笔预订。', [3, 0, 0, -2], '附近几家店合订夜宵，老菜单头一行还写着你取的名字「雪片」。'],
+        ['买两个带回老街分', '你把列巴切成厚片，邻居捧来蓝莓酱。雪停时只剩一盘面包屑。', [-1, 0, 2, 2], '老街冬聚的桌上总有一把空刀，大家等你来切第一片面包。']
+      ]]
+    ]
+  ],
+  lanzhou: [
+    [
+      ['水车少了一只斗', '黄河边的木匠在做一架小水车，木斗少一只，转起来一高一低。阿禾蹲在岸上，拿树枝给你画了条通往小菜园的渠。', [
+        ['拿竹筒补做一只斗', '你拿砂纸磨了半晌，水车稳稳转起来，第一股水淋湿了鞋尖。', [0, 2, 0, -1], '校里的小菜园也安了水车，竹斗上歪歪扭扭刻着你的姓。'],
+        ['帮木匠打磨剩下的木片', '木匠按件给你结钱。你攥着挣来的零钱，手心还留着木头香。', [1, 1, 0, -1], '你路过木匠铺，老师傅还问你愿不愿意挣一份暑假的工钱。'],
+        ['和阿禾挖通那条小渠', '你俩拿废瓦片铺了条细沟，最后一株蔫巴巴的葱也浇上了水。', [0, 0, 2, -1], '阿禾拎来一把带着泥的葱，说菜园的水还是走你们挖的渠。']
+      ]],
+      ['瓜车停在上坡路', '一车白兰瓜停在渡口街的坡上，车把上挂着个破秤盘。瓜农急着赶集，街坊围着想挑甜瓜，阿禾掏了半天只摸出一枚硬币。', [
+        ['跟瓜农学闻瓜脐', '你抱着瓜挨个闻，选中最不起眼的一个。切开来，甜得直粘手。', [0, 2, 0, 0], '班里办联欢会，大家把挑瓜的重任交给了你，连老师也排队等。'],
+        ['帮忙把瓜送到各家门口', '你跑了五趟坡路，瓜农给了跑腿钱。回程的书包只剩几根瓜藤。', [1, 0, 0, -1], '再遇见那位瓜农，他笑着比画你当年抱着大瓜走路的样子。'],
+        ['凑钱和阿禾分一个瓜', '你们坐在台阶上，一人一把勺子，从两头挖到中间碰了个响。', [-1, 0, 2, 1], '阿禾送来一个小布包，里头是两把刻了名字的不锈钢勺子。']
+      ]]
+    ],
+    [
+      ['梨园里的晚霜', '回兰州那晚，黄河岸边的老梨园赶上倒春寒。守园人正忙着给小树盖布，原定来赏花的一车客人，明早就要到了。', [
+        ['跟守园人学辨冻花', '你举着小灯学看花心，守到天亮，在树干上系了几道布条。', [0, 3, 0, -2], '守园人给你寄来一箱梨，纸条上写着「都结在扎布条的树上」。'],
+        ['接下带客人游河岸的活', '你临时改走河岸，一路讲到黄昏。客人没见满园花，倒夸水车好看。', [2, 1, 0, -1], '外地来的领队又给你留了个位置，说这次哪怕花开也要去河边。'],
+        ['借棉布帮着护住小树', '你给最矮的树苗裹了三层。天明一看，一排树都像穿上了大衣。', [-1, 0, 3, -1], '小树第一次结了果，守园人只摘了两颗，给你和阿禾各留一颗。']
+      ]],
+      ['牛肉面馆的小黑板', '渡口街的面馆换了新招牌，清晨第一拨外地客就堵在柜台前。二细、三细、毛细、韭叶，大家都想先看看再点。', [
+        ['学着拉出四种面型', '你系上围裙，扯断了七根面。师傅把最像样的韭叶下给你当早饭。', [0, 3, 0, -1], '师傅给你留了一小团醒好的面，说这回轮到你教刚进门的徒弟。'],
+        ['给街上的面馆画样板图', '你比着筷子把宽窄画清，赶在午市前又接到了三块招牌的活儿。', [2, 1, 0, -1], '有家面馆搬到外省，特地寄来新店照片，墙上还挂着你的图。'],
+        ['请同桌的外地客各尝一碗', '几个人换着说家乡的面食，散场时你竟攒下了半本手写食谱。', [-1, 1, 2, 1], '有人从山西捎来一袋面粉，问你还记不记得那页刀削面的做法。']
+      ]]
+    ],
+    [
+      ['铁桥上的十分钟', '中山桥旁的照相摊就要收了。一个老人拿着合照找来，想在同一个角度再拍一次。桥上游人来来往往，天光只剩十分钟。', [
+        ['照着旧照片找桥梁的角度', '你蹲下来才发现，当年的摄影师坐在矮凳上。两张照片终于对齐了。', [0, 2, 1, -1], '摄影摊多了张小矮凳，摊主说有人专门来拍和小时候一样的照片。'],
+        ['帮摊主接下排队的合影', '你给每家编了号，赶着晚霞收完最后一单，嗓子干得说不出话。', [3, 0, 0, -2], '摊主说起那天排队的客人，有三家约定每年都在桥头见面。'],
+        ['留老人喝碗三泡台', '你请老人慢慢讲。茶叶舒展开，才听清照片里那群人是个合唱队。', [-1, 0, 3, 1], '桥边传来熟悉的歌声，老人招手给你介绍当年站在后排的男高音。']
+      ]],
+      ['筏子上的新名字', '黄河岸上，一排羊皮筏子晾在日头底下。老师傅准备歇手，把一摞空白木牌交给你，说每只筏子都该有个叫得响的名字。', [
+        ['学烙字，给木牌画水纹', '你花钱置办了工具。第一块木牌烙糊了，第二块终于有了浪花。', [-1, 3, 0, -1], '老师傅把你烙糊的那块牌子挂在家里，说看久了像黄河落日。'],
+        ['接一批同款小木牌订单', '游客在牌上写下想念的人。你接连摆摊三晚，卖空了两大箱。', [3, 1, 0, -2], '岸边一家小店还在卖同款木牌，给你留了头一个月的样品钱。'],
+        ['请每位老筏工讲个小名', '你把「小骆驼」「歪帽子」逐一写下，听他们争论谁才是真正的快手。', [0, 0, 3, 0], '年轻筏工也开始给筏子起小名，有一只就叫「渡口街的笔杆子」。']
+      ]]
+    ]
+  ],
+  wuhan: [
+    [
+      ['江滩上的断线', '汉口江滩起了风，阿禾的燕子风筝挂到低树枝上。卖风筝的师傅正在收摊，他那只大蝴蝶也破了个洞，明天还要出摊。', [
+        ['跟师傅学糊翅膀', '你把旧纸裁成一对圆斑。蝴蝶再飞起来，翅膀上多了两只眼睛。', [0, 2, 0, -1], '春游时你带了一盒碎纸片，回家时全班的风筝都有了眼睛。'],
+        ['替师傅把线轴理顺', '你把十几个线轴排在石阶上，理完暮色已深，师傅给了零花钱。', [1, 0, 0, -1], '江滩有人办风筝会，师傅一眼就认出了你打线结的手势。'],
+        ['买根竹竿挑回阿禾的燕子', '你们轮流举竿，燕子打了个转，正好落进阿禾撑开的外套里。', [-1, 0, 2, 1], '阿禾把补过七回的燕子带到江滩，说今年该换你牵着线跑了。']
+      ]],
+      ['过早摊前的长队', '渡口街头炸面窝的婆婆扭了脚，摊子还没摆好，街坊已经端着碗来了。你和阿禾离上学还有半个钟头，能帮上点什么？', [
+        ['跟婆婆学调米浆', '你按她说的加了点黄豆浆，拿勺背一试，浆刚好薄薄挂住。', [0, 2, 0, 0], '婆婆来问你尝没尝出新米的不同，还专门给你留了个厚边面窝。'],
+        ['替排队的人跑腿送早饭', '你拎着几份早点穿过巷子，收了跑腿钱，赶在铃响前坐到位子上。', [1, 0, 0, -1], '有街坊喊你小时候的外号「小飞腿」，还记得你从没送错过门。'],
+        ['买个小凳让婆婆坐着收钱', '婆婆把脚搁在凳子上，朝你俩招招手，往书包里各塞了一包芝麻糖。', [-1, 0, 2, 1], '小凳重新刷了红漆，摊边多了几把同样高的，给等早饭的孩子坐。']
+      ]]
+    ],
+    [
+      ['汉正街的一双左鞋', '汉正街收市前，鞋档老板发现样品箱里全是左鞋。发往外地的车还有两小时就走，对面仓库刚好翻出一堆没贴号的鞋盒。', [
+        ['按鞋底花纹重新配对', '你比着纹路和缝线理出四十多双鞋，还给每双编了个简短的暗号。', [0, 3, 0, -1], '老板掏出进货簿给你看，那套暗号如今连隔壁做童鞋的都在用。'],
+        ['跟车去下个货站换箱', '车厢一路颠到半夜。你换回正确的箱子，赚到一笔实打实的辛苦钱。', [3, 0, 0, -2], '老货站换成了新仓库，司机给你寄来当年那张画满箭头的运单。'],
+        ['喊上阿禾给街坊挨家捎信', '你们把找鞋的事在街上说了一圈。关门的店主又折回来开了灯。', [0, 0, 3, -1], '再路过那排店铺，墙上多了块小黑板，专门给走散的货找主人。']
+      ]],
+      ['渡船上的一筐莲藕', '从武昌过江的渡船上，邻座的阿姨愁眉不展。原先订藕的饭馆临时歇业，她说船靠岸以前得给这一筐藕找个去处。', [
+        ['跟阿姨学挑粉藕和脆藕', '你照她教的把莲藕分开，给煨汤和清炒的各贴了一张纸条。', [0, 2, 1, 0], '老街的煨汤馆要换供货人，掌柜特地请你去尝第一锅汤。'],
+        ['帮忙找码头边的馆子分销', '你从早市跑到午市，把账款一笔笔收齐，阿姨按约分了你一成。', [2, 1, 0, -2], '有掌柜托你带话，煨汤的铫子换了三口，卖藕的还认老交情。'],
+        ['买几节回去请街坊喝汤', '排骨和藕在炉子上咕嘟了一下午。阿禾怕汤不够，拿来一摞小茶杯。', [-1, 0, 2, 2], '阿禾晒出一套新买的汤碗，说那回拿茶杯喝汤，足足跑了八趟。']
+      ]]
+    ],
+    [
+      ['里分的最后一张竹床', '武汉入伏，老里分要清理杂物间。角落翻出一张竹床，床沿刻满姓氏，几个孩子围着问，以前夏天真有人睡在巷子里吗？', [
+        ['买竹片重新绷床面', '你照着旧孔一根根穿过去，躺上去时，后背贴到一长条清凉。', [-1, 3, 0, -1], '社区的小木工班开课，第一件教具就是你补好的那张老竹床。'],
+        ['接单把旧竹床改成小茶几', '街坊把各家的旧床送来，忙了一夏天，你攒下工钱也磨破了手套。', [3, 2, 0, -2], '你去邻家串门，茶几底下居然还留着小时候偷偷刻下的分数。'],
+        ['请老人们坐上去讲夏夜', '孩子们摇着蒲扇听故事。讲到半夜抢床位，几个老人又争了起来。', [0, 0, 3, 1], '孩子们把故事排成了一出小戏，最抢手的角色是送绿豆汤的人。']
+      ]],
+      ['东湖边的一场阵雨', '东湖边突然落了阵雨，骑车的人全挤进小亭。有人推着掉链子的车，有人惦记着没收的画摊。阿禾把仅有的一把伞递给你。', [
+        ['借来工具帮忙修车', '你给掉了链的车重新调好后轮，手上洗不掉的油印像一圈小山。', [0, 2, 1, -1], '再去湖边时，小亭柱子旁添了一盒工具，盒上写着「用完放回」。'],
+        ['接下画摊送画上门的活', '你等雨停后沿湖送了七幅画，挣够了辛苦钱，也错过了晚霞。', [2, 0, 0, -2], '画摊主人送来一幅东湖晚霞，说补上那天你没来得及看的颜色。'],
+        ['陪阿禾在亭里看雨', '你俩把伞让给了收画的人。雨珠挨个敲打荷叶，像谁在练鼓。', [0, 0, 2, 2], '阿禾约你再到小亭碰面，天气挑得很特别，专挑有阵雨的那天。']
+      ]]
+    ]
+  ]
+});
+
+</script>
+<script>
+function heir(g){return ['你的孩子','你看着长大的外甥','你带大的邻家孩子'][g.kin]}
+function relation(g){return ['和爱人一起生活','与家人比邻而居','一个人住'][g.kin]}
+function story(g){
+  const [province,city,water,firm,craft,part,item]=g.region;
+  const [cash,skill,bond,vital]=g.stats;
+  const household=households[g.setup.family];
+  const old=g.history,first=g.records[1]?.choice;
+  switch(g.age){
+    case 6: return ['书包里那封信',`你出生在${province===city?city:province+city}的渡口街。${household[1]}开学前一晚，你在书包里发现一封信，字迹像极了自己。信里只有一句话，“我已经六十五岁了，你想问我什么？”`,[
+      ['我后来做了什么工作','纸上浮出一行小字，“第一门本事，是你蹲在柜台底下跟大人学的。”你找来一支铅笔。',[0,2,0,0],'那支铅笔削得只剩指节长，你还拿它在课桌上画过一张渡口街的地图。'],
+      ['我有没有攒下很多钱','“先记下今天这笔。”你在旧月历背面画好格子，从帮街坊跑腿换来的零钱开始记账。',[2,0,0,-1],'你攒的小铁盒越来越沉。阿禾每天路过都来摇一摇，听听这星期又多了几枚。'],
+      ['以后陪我吃饭的还有谁','信纸背面多了几滴酱油。你跑下楼去，把家里每个人的位置画在一张圆桌旁。',[0,0,2,1],'那张画一直贴在碗柜上。自从交了新朋友，桌边多了一把写着“阿禾”的椅子。']
+    ]];
+    case 16:return ['填哪一张志愿表',`晚自习散了。老师留下两份表，一份去读高中，一份是${firm}老师傅带的技能班。${old[2]===0?'上回你肯钻研，老师傅特意留了一个名额。':'校门口，阿禾已经陪你等过了两班车。'}`,[
+      ['去县城读高中','你住进八人间，第一次月考没考好。熄灯以后，有人用手电筒给你照亮了草稿纸。',[-1,3,0,-1],'填表时写错的那个字，变成了室友们叫了你好几年的外号。'],
+      ['去职校跟师傅学','师傅让你把一件东西拆开再装回去。第三遍，你终于明白多出来的螺丝该放在哪里。',[0,old[2]===0?4:3,1,-1],'技能班发的工具包已经开线。你换过两次拉链，一件工具也没丢。'],
+      ['在家附近走读，放学看店','中午能吃家里的热饭。帮忙对账时，你发现家人总把隔壁独居阿婆的零头抹掉。',[1,1,2,0],'阿婆给你留了个布口袋，里面是她攒了两年的各色纽扣。']
+    ]];
+    case 19:return ['离家多远合适',`${old[3]===1?'你从职校升学考试回来，':'毕业后，'}邮递员送来一封外地院校的录取信。家里说供得起，可你听见有人半夜还在拨算盘。${skill>=9?'你争取到了奖学金。':'你也可以留在本地边学边做。'}`,[
+      ['去外地读大学','开学那天，为了省一趟车票，你一个人搬着两个大包找宿舍。你后来认得了半座城的路。',[skill>=9?0:-2,4,-1,-1],'毕业前你帮同学改过方案。最近对方换了工作，先把招聘消息留给了你。'],
+      [`进${firm}当学徒`,'你记下每次返工的原因。到第三年，师傅病假那一周，没一张单子误期。',[1,3,1,-1],'师傅给你的推荐信只有两行，最后四个字是“可以托付”。'],
+      ['去商场上班，自己学记账','发工资的那天你请家里吃了一顿饭。吃完才想起来，今天也是你的生日。',[3,1,1,0],'几家柜台把账都交给你核对。你第一次有了谈薪的底气。']
+    ]];
+    case 23:return ['第一份长工',`你把简历铺在桌上。${firm}招人，旧街坊找人跑${part}采购，家人也盼着你留在身边。${skill>=8?'你拿得出一份像样的作品。':'技术岗要看作品，手艺还得多练练。'}`,[
+      [`应聘${craft}`,'老师傅给你画了一个空框，让你签自己的名字。“往后经你手的东西，你说了算，也由你负责。”',[0,3,0,-1],'你第一次独立做的样品至今还留着，一翻过来，就能看见那个歪歪斜斜的签名。',skill<8?'本事需达到 8':''],
+      ['跟车跑采购，拿出差补贴','你记住了沿途每个车站的末班车。家里几次把晚饭热好，你都还在路上。',[2,1,-1,-2],'你在外地认识了一群愿意相互担保的同行。年节里，总有几个远方来电。'],
+      ['在渡口街上班，按时回家','钱少一点，来回只有六分钟。下班顺手买一把青菜，你成了家里第一个到厨房的人。',[0,1,2,2],'隔壁掌柜记得你总早到十分钟。前些天他特意过来问，有没有兴趣合伙。']
+    ]];
+    case 28:return ['两把钥匙',`这些年你做${g.role}，见惯了${water}的早晚。相识多年的小秋把一把备用钥匙推给你。窗外在下雨，你们头一回认真聊起往后十年。`,[
+      ['和小秋成家，共同攒钱','你们省下婚宴钱，在家包了一桌饺子。最后那个饺子里有两颗花生。',[-1,0,3,0],'两个人的账本第一页写着“每月都要有一天，谁也不加班”。'],
+      ['搬回家附近，和小秋做朋友','你们说清了各自的打算。回家路上，你挑中一间能看见父母家厨房的屋子。',[0,0,3,1],'两扇窗亮起来，就知道另一边也回家了。你们隔着巷子交换晚餐。'],
+      ['独自生活，给自己留间工作室','你租下一间阁楼，白天上班，夜里做自己喜欢的东西，周末请街坊的孩子们来学。',[-1,3,0,1],'阁楼那张长桌坐不下了。孩子们给新来的小伙伴画了一张入场券。']
+    ]];
+    case 30:return chance(g);
+    case 35:return ['一盏自己的灯',`${heir(g)}小满刚满三岁，趴在窗边数亮灯的屋子。你${relation(g)}，最近看中一间小房子。一次付清要 ${money(houseCost(g))}，买下后每年能多存一笔房租。`,[
+      ['买下这间小房子','交接那天，原房主留下一盆薄荷。你把它放在窗台上，屋子就有了家的味道。',[0,0,2,-1],'薄荷长满了阳台，你从此不必再把搬家的纸箱藏在床底。'],
+      ['继续租房，留一笔周转钱','你续了租约，腾出一块墙给小满画画。搬家前，把墙上的小船抄进了笔记本。',[0,1,0,2],'续租那天省下的钱还在，你现在遇到机会可以多一点从容。'],
+      ['和家人整修老屋，一起住','屋顶补好了。头一回下大雨，大家都躺在床上，听着雨声等那一滴没有落下来的水。',[-2,1,3,-1],'老屋有了长桌。遇上来客多的日子，加两条凳子就能再开一席。']
+    ]];
+    case 38:return ['渡口街十七号',`家里想交出老铺的钥匙。${skill>=10?'你会自己动手，改造作坊能省下一半钱。':'隔壁匀出了一张工作台。'}${bond>=10?'家人愿意分担四成开店成本。':'开门做生意得自己张罗。'}你也可以继续做${g.role}。`,[
+      [`改成${item}作坊`,'你把旧招牌翻过来，在背面写下新店名。第一个客人提着两碗面，说是先来给你暖暖屋。',[-5,3,1,-2],'市里的老师看中了你的样品，想带一班学生来看看它是怎么做出来的。'],
+      ['开一家本地特产铺','店里头几天只闻人声，不见钱响。你做了第一批小份试吃包，晚上终于盘出一笔盈余。',[-4,1,1,-2],'阿禾保存了开张头一天的收据。上头那笔最小的单子，后来成了你的长客。'],
+      ['出租铺面，继续本职工作','租户在门口支起一张小桌，一到傍晚，就给你留一碗热汤。旧街不缺熟人。',[3,0,1,2],'每月房租进账的那天，你会留一小笔，给老铺添置一两样东西。']
+    ]];
+    case 45:return middle(g);
+    case 52:return ['小满的车票',`${heir(g)}小满今年二十，拿到去外地实习的机会。你在行李箱旁看见一张旧纸条，上头写着你当年的决定，“${g.records[5].choice}”。`,[
+      ['教小满一门能糊口的本事','你们把一件难事拆成七个步骤。最后一天，小满没看笔记也能独自做完。',[0,2,1,-1],'小满说刚去外地时，头一笔钱就是靠你教的那门本事挣的。'],
+      ['资助小满出门，少走些弯路','你把钱打过去，附上一句“走错了就换条路”。小满只回了一个小船的图案。',[-3,0,2,0],'那笔钱被拆成了几份。最后一份，小满买了两张回乡的车票。'],
+      ['让小满自己选，约好每周通话','有两周你们忘了打电话。第三周一接通，你们都在抢着道歉。',[0,0,3,2],'后来小满碰到难事，第一反应总是问你“现在说话方便吗”。']
+    ]];
+    case 60:return ['再走一次放学路',`阿禾寄来一张十岁那年的照片。背面写着“${first}”。这些年，${g.home?'你有了自己的房子':'你搬过几次家'}，${vital<=4?'也确实累了':'还保留着当年的兴致'}。往后的日子，想怎么过？`,[
+      ['每周收两名徒弟','你让两个年轻人自己先试，等他们来问。过去你最怕出错，现在最盼着有人问为什么。',[0,2,1,0],'你教过的人开始教别人。过年时，那张合照多站了一排人。'],
+      ['帮老街的小铺算经营账','你把近几年的流水摊开，帮三户人家合租了一辆送货车。忙完，手里的茶早已凉了。',[2,1,0,-1],'送货的小车换成了大车。司机路过你家门口，总要朝窗里招招手。'],
+      ['早点退休，和阿禾走遍老街','你俩量了一下，从家门口到码头只要一千三百步。一路打招呼，足足走了两小时。',[0,0,3,4],'旧路走多了反而走出了新路。你和阿禾画了一张写满人名的街巷图。']
+    ]];
+    case 65:return ['六十五岁的回信',`你终于坐到写信的这一头。六岁的你当时问，“${['我后来做了什么工作？','我有没有攒下很多钱？','以后陪我吃饭的还有谁？'][old[0]]}”你把这些年的经历写满一页。小满来看你，这次你想留下什么？`,[
+      ['亲手写的一册笔记','你把走过的弯路也写了进去。小满先翻到的，恰好是那几页。',[0,0,0,0],'笔记本的扉页空着。现在该你写下第一行了。'],
+      ['三成积蓄，做一笔启动金','你只留了个口信，“这笔钱可以花在你真正喜欢的事上。”',[0,0,0,0],'那笔钱还留在账户里，够不够，得看你打算走多远。'],
+      ['一本写着老街人名的通讯录','你在每个名字旁都加了一句话，有的爱喝浓茶，有的上午十点才有空。',[0,0,0,0],'你试着拨出第一个号码。电话那头一听是小满，笑着喊出了你的小名。']
+    ]];
+    case 33:return ['轮到你了，小满',`同一年，${city}。你是三十三岁的小满，刚结束上一份工作。${g.setup.name}留给你${giftTypes[g.gift]}。${['手记上有多年积累的图样，你可以独立做设计。','有了启动金，你可以和朋友合伙开店。','老街坊愿意用一半的租金把空铺让给你。'][g.gift]}`,[
+      [`设计一套新${item}`,'你连续改了八稿，第一笔订单只有两件。交货时买主说，明年想凑成一整套。',[-2,3,0,-1],'七年里草图改过无数次，你还把最初那两件的包装纸留在桌上。',skill<10?'需要传下的手记':''],
+      ['和朋友开一家小店','你们商量好每月对账。第一次有分红那天，你们在铺子里下了两碗面。',[-3,1,1,-2],'账本从第一册排到第七册。你们已经雇得起人，周末可以轮着回家了。'],
+      ['召集左邻右舍办周末市集','你跑遍了老街。第一场集市天公不作美，却有人主动搬来了雨棚。',[0,1,g.gift===2?5:2,1],'集市成了街坊见面的老地方。你认识了许多当初通讯录里都找不到的人。']
+    ]];
+    case 40:return ['两代人的合影',`又过七年，你已是${g.role}。阿禾约大家在渡口街十七号拍张照片。${g.gift===2?'消息传出去，半条街的人都来了。':'小板凳不够，隔壁借了几把。'}快门落下前，你想留下一句话。`,[
+      ['“把好手艺再传下去。”','你把相机架好，顺手教会了旁边的孩子怎么对焦。',[0,2,0,0],'往后每年，都有一个不同的孩子负责拍这张合影。'],
+      ['“咱们一起把店开久一点。”','你给老街做了一块共用的招牌，门上留着每一个曾在这里做过生意的名字。',[-1,1,1,0],'走出老街的人兜兜转转，又把各地的好东西带了回来。'],
+      ['“先回家，饭要凉了。”','你刚说完，所有人都笑出了声。快门就在这时响了。',[0,0,2,1],'照片一直挂在饭桌边。小辈问起那天的笑话，每个人都讲出了不同的版本。']
+    ]];
+  }
+}
+
+</script>
+<script>
+function chance(g){
+  const [province,city,water,firm,craft,part,item]=g.region;
+  const bag=[
+    ['一张没写地址的汇款单','一个很久没见的同学想借钱开小店，托人捎来一份计划，却没说赔了怎么算。你俩当年一起交过白卷。',[
+      ['先陪同学摆一个月摊','最受欢迎的是最不起眼的那种货。你们改了进货单，店铺比计划小了一半。',[1,2,0,-1],'那家只有半间门面的小店已经开了五年。开张的日子同学还会送你一袋货。'],
+      ['约好只投一小份','你俩把亏损上限也写进约定。头一季没赚到钱，第二季才开始收到薄薄的信封。',[-1,1,1,0],'同学寄还最后一张收据，还夹着你们当初那份试卷的复印件。'],
+      ['婉拒出钱，介绍可靠的货源','对方沉默了一会才说谢谢。过年时，你们又像以前那样坐在马路牙子上聊天。',[0,0,1,1],'你们后来见面只聊彼此的近况，谁也没再提那张汇款单。']
+    ]],
+    ['一箱寄错的货',`一箱${item}送到老铺，收件人跟你同名。纸单上只有一个模糊的地址。周末原本答应陪家人去郊外。`,[
+      ['骑车沿街问过去','你沿着单号找到巷尾小学。原来是孩子们的手工课材料，门卫硬塞给你两只橘子。',[0,1,1,-1],'那所小学请你再回校讲一堂课，孩子们给你留了离门最近的座位。'],
+      ['帮货站清点当天的错件','你在货站干了一下午，顺手找出一叠写错的单子，赚了笔临时工钱。',[1,1,0,-1],'货站后来给所有易混的街名画了图，图上那辆车是照着你的车画的。'],
+      ['把箱子交回货站，照常出门','郊外飘起了小雨，大家挤在同一把伞下。回家时发现鞋上沾满了草籽。',[0,0,2,1],'鞋边掉下的几颗草籽，在家门口长成一簇每年都开的小花。']
+    ]]
+  ];
+  if(g.career===0||g.stats[1]>=11)bag.push(['临时换人',`${firm}赶制一件样品，主事的老师傅突然回乡。有人记得你做过的活，跑了几条街来请你救场。`,[
+    ['自己接下来，试个新办法','样品没赶上第一班车。第二班车发出时，它已经比原来结实了一倍。',[2,2,0,-2],'几年后，师傅把改过的图纸送还给你，旁边写着“后生可畏”。'],
+    ['带上几个年轻人一起干','大家把步骤分开做，按时交了货。你把工钱分得很细，自己留了一小份。',[1,1,2,-1],'那几个年轻人后来自己开了铺，招牌是他们请你写的。'],
+    ['帮忙改好草图，准点回家','你圈出最怕出错的地方，临走时把自己常用的尺留在了桌上。',[0,1,1,1],'那把尺兜兜转转到了下一届学徒手中，刻度快磨没了。']
+  ]]);
+  if(g.stats[2]>=8||g.kin===0)bag.push(['家门口的空椅子','院里独居的周姨想把小院借给附近孩子放学后写作业。平日最爱串门的亲友们推荐你来帮忙。',[
+    ['每周来教一节手工课','第一个星期孩子们把纸剪得满地都是。第二个星期，有人带来一把小扫帚。',[0,2,2,-1],'孩子们把第一张剪纸重新裱好，送给了当年没收一分钱的你。'],
+    ['联系书店供应旧书','你谈下一个便宜的价格，把一箱箱书排好，还替书店找到了周末摆摊的地方。',[1,1,1,-1],'小院借书本上第一位读者，已经开始往架上添自己写的书。'],
+    ['凑些旧桌椅，交给轮值的家长','你腾出了储藏室。周姨选了最矮的一把椅子，专门给最小的孩子。',[0,0,2,1],'旧椅子小了一圈，孩子们却长高了。桌脚下垫着的新书越来越厚。']
+  ]]);
+  return bag[draw(g,300+g.career*11+g.kin,bag.length)];
+}
+function middle(g){
+  const [,,water,firm,craft,part,item]=g.region;
+  const labels=['作坊的第七年','一张外地订单','同一份工的两条路'];
+  const text=[`有人想订五十套${item}，条件是换成统一模子。跟了你七年的徒弟，却想保留逐件打磨的工序。`,
+    '老铺接到一张大单，要在节前发往外地。库房只够平时周转。家里那张饭桌，又要被货物占满了。',
+    `你一直做${g.role}。管理岗位空了出来，但得常驻外地。留在${g.region[1]}，也可以参加单位的技术评比。`];
+  const shop=g.shop!==2;
+  return [labels[g.shop],text[g.shop]+(g.stats[3]<4?'最近你很累，身体也需要放个假。':''),[
+    [shop?'只接一部分，守住口碑':'留在本地参加评比','你花了一周把每个细节走了一遍。有人顺着同行的推荐找上门来，点名要你经手。',[g.stats[1]>=12?4:2,2,0,-1],'你始终没换过手机号。老客户介绍新人时，只说一句“交给这个人，我放心”。'],
+    [shop?'找同行一起做，接下整单':'带队去外地，争取晋升','你把时间排到了下个月。钱挣到了，回家过节时，合照上却得专门给你补一个位置。',[5,1,-2,-3],'多年后，家人仍记得那个少一人的节日。你给每本日历都加上一个红圈。'],
+    ['把周末还给自己和家人','你请伙伴分担一半的活。周日午后，第一次在没设闹钟的情况下睡了个整觉。',[0,0,3,4],'后来，每个周末小满都先问一句“今天咱们去哪儿走走”。']
+  ]];
+}
+function memories(g){
+  const back={10:6,13:0,16:13,18:10,19:16,23:19,25:18,26:23,28:26,30:28,32:25,35:30,38:32,42:38,45:42,52:45,60:52,65:60,33:65,40:33};
+  return g.records.find(r=>r.age===back[g.age]);
+}
+
+</script>
+<script>
+const provinces=Object.keys(cities);
+const lookup=[];
+const trimCity=c=>c.replace(/市$|特别行政区$/,'');
+const regionName=p=>p[0]===p[1]?p[1]:p[0]+' · '+p[1];
+for (const [prov,members] of Object.entries(cities)){
+  const [firm,role,material,product,food,scene]=flavors[prov];
+  members.forEach((full,index)=>{
+    const city=trimCity(full);
+    const code=areaKeys.find(k=>places[k][0]===prov&&places[k][1]===city)||prov+'|'+full;
+    if(!places[code]){
+      const mark=Array.from(city).reduce((n,c)=>(n*31+c.codePointAt(0))%10007,0);
+      places[code]=[prov,city,'老街',firm,role,material,product,.92+(mark%18)*.01,32+(mark%21),scene];
+      areaKeys.push(code);
+    }
+    lookup.push({code,prov,full,city,index});
+  });
+}
+const fullName=k=>lookup.find(v=>v.code===k)?.full||places[k]?.[1];
+function localPool(g){
+  const [province,city,,firm,role,part,item]=g.region;
+  const [,,,,food,spot]=flavors[province];
+  if(g.age===13)return [
+    ['写给远方的家乡',`新同桌还没来过${city}。班主任请你做张手绘小报，介绍一种当地的味道。回家路过${spot}，阿禾已经替你想好第一笔画什么。`,[
+      [`学做${food}`,'起初连做砸两次，你索性画下最容易出错的那一步。小报被贴在食堂门口。',[-1,3,0,-1],'新同桌照着小报做成了第一份家乡味，特意打包带来给你尝。'],
+      ['把小报做成赶集路线图','你拿成品跟摊主换了几份点心。印地图的叔叔还给了你一笔小小的稿费。',[2,1,0,-1],'地图折得发白，阿禾说新转来的孩子人手一张。'],
+      ['跟着阿禾采访街坊','你俩问了八户人家，收到了九种说法。有两位为了争谁家正宗，把大家都请去了。',[0,1,2,0],'街坊们各自写了一段小注，稿子传回来时，整张纸都找不到空白了。']
+    ]],
+    ['学校的旧橱窗',`${city}的少年宫要做一次家乡展。最后一层橱窗还空着，${firm}也送来一堆边角料，让同学们拿着试试。`,[
+      [`做一件小${item}`,'成品有点歪，可一转过来，背后藏着整条街的门牌。老师把它单放在正中。',[0,3,0,-1],'有位师傅在橱窗前留了纸条，问你愿不愿来旁听。'],
+      ['摆摊卖同学们画的明信片','你跟同学把挣来的钱分成三份，一份买颜料，一份分给大家，一份留到明年。',[1,1,0,-1],'那叠明信片成了校友会的请柬。第一张寄到了你家。'],
+      ['录下长辈们的家乡话','有人说到一半改用普通话。你们笑着重录，最后连笑声都舍不得剪。',[0,1,3,0],'离开家乡念书的学长托你再录一遍，说听完就睡得着了。']
+    ]]
+  ];
+  if(g.age===26)return [
+    ['一份故乡的包裹',`离开${city}的老同学写信来，惦记的是街角的${food}。摊主正为怎么把这份家乡味送远发愁，打算试一小批。`,[
+      ['花周末试出保存的办法','你做了三份，分别隔一天再试。成功的只有一份，摊主把过程全记了下来。',[-1,3,0,-1],'后来摊主在包装上留了你画的简笔画，背井离乡的人一看就懂。'],
+      ['先联系十位老同学团购','你收齐订金才订货，省下一半运费。点货时才发现大家都给老师捎了一份。',[2,1,1,-2],'当年那十个人又回来了，这回是替各自的同事问价。'],
+      ['等同学回来，再请大家吃一顿','约好的那天下雨。你走回老街借伞，等你回来，碗筷已经摆齐。',[0,0,3,2],'老同学从此把聚餐定在每年同一天，再也没人提那只没寄出的包裹。']
+    ]],
+    ['月底的最后一车',`${firm}有批${part}运迟了，今晚才到${city}。你${g.career===0?'认得领班师傅':'恰好回到老铺'}，听见院外正到处借人手，一边是加班费，一边是难得的休息日。`,[
+      ['找出货单上重复的部分','你拿铅笔对了一遍，把两车误贴的货拦了下来。师傅特意给你留了一本样册。',[1,2,0,-1],'样册末页有行手写的电话。后来你第一次询价，接电话的人还认得你。'],
+      ['跟车做一晚，拿双份工钱','你跟司机跑了三趟，回家时街上已经有人开始卖早饭。',[3,0,0,-2],'司机老远认出你，隔着整条街喊你那一夜的外号。'],
+      ['把家里的推车借给他们','你在门后贴好归还地址，踏踏实实睡了一觉。醒来时车轮已经被上了油。',[0,0,1,3],'推车后来成了街坊的公用物件，每修一次，车把上就多一截彩色胶布。']
+    ]]
+  ];
+  return [
+    ['旧招牌要换了',`渡口街要在${spot}办老字号展。你家那块写着“${city}”的老招牌已经褪色，街道问能不能借它用几天。`,[
+      ['照着老字迹重新描金','你请教了最后一位写招牌的老先生。金漆不够，只描了最早刻下的三个字。',[-1,3,1,-1],'有路人沿着笔迹找来，想给自家的老匾也添上一层新漆。'],
+      ['和邻居合开怀旧小摊','有人专门排队来看老秤。你收了钱，也收回了几张当年开出去的手写收据。',[3,0,1,-2],'收据上一个久违的名字，帮阿禾找回了小学时的同桌。'],
+      ['带小满去讲招牌的故事','你把话筒递到一半，小满先问起一个歪掉的笔画。那是你小时候偷偷添的。',[0,1,3,1],'小满把招牌上的字描进笔记本，写作业时还要学你故意写歪。']
+    ]],
+    ['一张手写请帖',`${city}的老街坊想办一场${item}展，托你准备开幕礼。名单上既有外地的买家，也有当年在${firm}干了一辈子的老师傅。`,[
+      ['把展柜改成能上手的工作台','师傅们起初拘谨，拿起工具就忘了时间。闭馆时还有人在排队。',[-1,3,1,-1],'工作台留在了街道活动室，已经换过两块桌面。'],
+      ['约来几个买家现场订货','你定好交期再接单。看见首笔款项到账，大伙才肯坐下来歇口气。',[3,1,0,-2],'外地的客人后来常找你引路，一来就叫你“半个向导”。'],
+      ['腾一桌，请老师傅们先吃饭','菜上齐了，师傅们从各自的学徒讲到第一笔工钱。你把每个人的名字写在请帖背后。',[0,0,3,1],'小满照着名单挨个拜访，还真找着了一个愿意带小徒弟的人。']
+    ]]
+  ];
+}
+
+</script>
+<script>
+/* VIEW */
+const $=id=>document.getElementById(id);
+const app=$('app'),box=$('panel');
+const drawing=$('scene').innerHTML;
+const icons={
+  home:'M3 11 12 3l9 8v10h-6v-7H9v7H3z',
+  book:'M12 5Q7 2 2 4v15q5-2 10 1 5-3 10-1V4Q17 2 12 5v15',
+  time:'M3 12a9 9 0 1 0 2-6L3 9m0-6v6h6m3-2v6l4 2',
+  dice:'M7 3h10q4 0 4 4v10q0 4-4 4H7q-4 0-4-4V7q0-4 4-4M7 7v1m10-1v1m-5 4v1m-5 3v1m10-1v1',
+  next:'M4 12h16m-7-7 7 7-7 7',
+  city:'M12 22c2-3 8-8 8-13A8 8 0 1 0 4 9c0 5 6 10 8 13ZM9 9a3 3 0 1 1 6 0 3 3 0 0 1-6 0',
+  down:'M6 9l6 6 6-6',close:'M5 5l14 14M19 5 5 19',go:'M9 5l7 7-7 7',
+  save:'M12 2v14m-6-6 6 6 6-6M3 15v6h18v-6'
+};
+const icon=key=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[key]}"/></svg>`;
+function esc(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+const key='dukou.life.offline.v1';
+let saved=true,library=[],current=null,screen='home',chosenYear=1990,chosenCity='',nameDraft='',selectedProvince='';
+function pack(g){return {setup:g.setup,history:g.history}}
+function restore(data){
+  if(!data)return null;
+  const {setup:s,history:h}=data;
+  if(!s||!Object.hasOwn(places,s.area)||!Object.hasOwn(eras,s.year)||!Number.isInteger(s.seed)||!households[s.family]||
+    !Array.isArray(h)||h.length>ages.length||!h.every(v=>Number.isInteger(v)&&v>=0&&v<3)||typeof s.name!=='string')return null;
+  return gameAt(s,h);
+}
+function loadGame(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(key)||'{}');
+    current=restore(raw.active);
+    library=Array.isArray(raw.library)?raw.library.filter(x=>restore(x)?.n===ages.length).slice(0,12):[];
+    if(current){chosenYear=current.setup.year;chosenCity=current.setup.area;nameDraft=current.setup.name}
+  }catch{saved=false}
+}
+function persist(){
+  try{localStorage.setItem(key,JSON.stringify({active:current&&pack(current),library}));saved=true}
+  catch{saved=false}
+}
+function popup(title,content){
+  box.innerHTML=`<div class="dialogtop spread"><h2 id="dialogTitle">${title}</h2><button class="ico" data-act="close" aria-label="关闭">${icon('close')}</button></div><div class="dialogbody">${content}</div>`;
+  if(!box.open)box.showModal();
+  box.scrollTop=0;
+}
+const close=()=>box.close();
+function bar(){
+  const isHome=screen==='home';
+  $('nav').innerHTML=(isHome?'':`<button data-act="home">${icon('home')}封面</button><button data-act="history">${icon('time')}年表</button>`)+
+  `<button data-act="library">${icon('book')}人生档案${library.length?' · '+library.length:''}</button>`;
+  $('foot').textContent=saved?(isHome?'文字模拟 · 单机存档 · 约 5 分钟一生':'进度自动保存在当前浏览器'):'本机存储不可用，关闭页面后进度将丢失';
+}
+function show(page){
+  close();screen=page;bar();
+  if(page==='home')home();
+  else renderBook();
+  window.scrollTo(0,0);
+}
+function home(){
+  const resume=current?`<button class="resume" data-act="resume"><span>${esc(current.setup.name)} · ${current.setup.year} 年生于${current.region[1]} · ${current.event?(current.n>=19?'小满 ':'')+current.age+' 岁':'已完结'}</span><b>${current.event?'继续人生':'回看结局'} →</b></button>`:'';
+  app.innerHTML=`<section class="poster">${drawing}<div class="cover"><small>如果人生可以重来</small><h1>中国人生<span class="split">模拟器<span class="seal">卷一</span></span></h1><p>六岁那年，你收到了六十五岁的自己寄来的信。</p></div></section>
+    <section class="setup">${resume}<div class="spread"><h2>选择出生年代</h2><span class="note">六个年代，两代人生</span></div>
+    <div id="years" class="years"></div><div id="intro" class="tease" aria-live="polite"></div>
+    <div class="form"><div><label class="label" for="name">你的名字</label><div class="field"><input maxlength="10" id="name" autocomplete="off" placeholder="随机取名" value="${esc(nameDraft)}"><button data-act="roll" aria-label="随机取名">${icon('dice')}</button></div></div>
+    <div><span class="label">出生地 <small class="note">· ${lookup.length} 个可选</small></span><button data-act="town" class="fieldbtn" aria-label="选择出生地">${icon('city')}<span id="city"></span>${icon('down')}</button></div>
+    <button class="primary" data-act="new">开启新人生 ${icon('next')}</button></div></section>`;
+  $('name').oninput=e=>nameDraft=e.target.value;
+  updateBirth();
+}
+function updateBirth(){
+  $('years').innerHTML=Object.keys(eras).map((y,i)=>`<button class="year ${+y===chosenYear?'picked':''}" data-act="year" data-i="${y}" aria-pressed="${+y===chosenYear}"><b>${y}</b><span>${namesForYear[i]}</span></button>`).join('');
+  $('intro').innerHTML=`<b>那一年</b><span>${eras[chosenYear].intro.replaceAll('江湾',chosenCity?places[chosenCity][1]:'老街')}</span>`;
+  $('city').textContent=chosenCity?regionName(places[chosenCity]):'全国随机';
+  document.documentElement.style.setProperty('--sky',['#d6ba8f','#ecb786','#ecaa7e','#f4c99c','#a6cccb','#94abbc'][(chosenYear-1970)/10]);
+}
+function openCities(){
+  selectedProvince=chosenCity?places[chosenCity][0]:'';
+  popup('选择出生地',`<div class="picker"><input class="search" type="search" id="q" autocomplete="off" placeholder="搜索省份或城市" aria-label="搜索省份或城市"><select id="province" aria-label="省份"><option value="">全部地区</option>${provinces.map(k=>`<option${k===selectedProvince?' selected':''}>${k}</option>`).join('')}</select></div><div class="spread" style="margin-top:14px"><span id="match" class="note"></span><button class="textlink" data-act="anyplace">${icon('dice')}全国随机</button></div><div class="towns" id="townlist"></div><div class="note">含直辖市、地级市、县级市及州盟地区等。各年代沿用同一套地名。</div>`);
+  $('province').onchange=e=>{selectedProvince=e.target.value;$('q').value='';towns()};
+  $('q').oninput=()=>{selectedProvince='';$('province').value='';towns()};
+  towns();
+}
+function towns(){
+  const q=$('q').value.trim().replace(/[省\s·]/g,'');
+  const results=lookup.filter(x=>(!selectedProvince||x.prov===selectedProvince)&&(!q||(x.prov+x.full).includes(q)||x.full.includes(q)));
+  const top=['武汉','苏州','佛山','兰州','宜宾','哈尔滨'];
+  function rank(x){return x.city===q?-3:x.code===chosenCity?-2:top.includes(x.city)?-1:0}
+  results.sort((a,b)=>rank(a)-rank(b));
+  $('match').textContent=`${results.length} 个可选出生地`;
+  $('townlist').innerHTML=results.map(x=>`<button class="town ${x.code===chosenCity?'chosen':''}" data-act="choose" data-i="${x.code}">${x.full}<small>${x.prov}${localEvents[x.code]?' · 专属故事':''}</small></button>`).join('')||'<div style="grid-column:1/-1">没找到这个地名。试试只输入市名，或搜索所在的地级地区。</div>';
+  $('townlist').scrollTop=0;
+}
+function begin(){
+  current=gameAt(birth(chosenYear,chosenCity,nameDraft));
+  nameDraft=current.setup.name;persist();show('event');
+}
+function effect(delta,reason=''){
+  if(reason)return `<div class="effects locked">${reason}</div>`;
+  return '<div class="effects">'+delta.map((d,i)=>d?`<span class="${d<0?'loss':''}">${i?statNames[i]+' ':''}${d>0?'+':''}${i?d:money(d)}</span>`:'').join('')+'</div>';
+}
+function left(g,review){
+  const rec=g.records.at(-1),done=!g.event&&!review;
+  const child=(review?g.n-1:g.n)>=19;
+  const stats=review?rec.after:g.stats;
+  const role=review?rec.role:g.role;
+  const name=child?'小满':esc(g.setup.name);
+  return `<aside><div class="portrait">${drawing}</div><div class="who"><div class="mobilebio"><h2>${name}</h2>
+    <div class="bio">${g.region[1]} · ${child?'第二代':households[g.setup.family][0]} · ${role}</div></div>
+    <div class="stats">${stats.map((v,i)=>i?`<div class="stat"><span>${statNames[i]}</span><div class="track"><i style="width:${Math.min(100,v/(i===3?12:25)*100)}%"></i></div><strong>${v}</strong></div>`:`<div class="stat cash">积蓄<strong>${money(v)}</strong></div>`).join('')}</div>
+    ${!review&&!done&&pay(g)>0?`<p class="note" style="margin-top:13px">月收入 ${money(pay(g))}${g.home?' · 已购房':''}</p>`:''}
+    </div><div class="bottom"><button data-act="history">翻阅人生年表 ${icon('time')}</button></div></aside>`;
+}
+function renderBook(){
+  const g=current,review=screen==='after';
+  const n=review?g.n-1:g.n,rec=g.records.at(-1);
+  const who=review?rec:g,child=n>=19;
+  const title=`<div class="spread"><span class="eyebrow"><b>${who.year}</b> 年 · ${child?'小满 ':''}${who.age} 岁</span><span class="note">${review?'做出决定':g.kind} · ${n+1} / ${ages.length}</span></div>
+    <div class="progress">${ages.map((_,i)=>`<i class="${i===n?'now':i<n?'hit':''}"></i>`).join('')}</div>`;
+  app.innerHTML=`<div class="book ${screen==='end'?'result':''}">${left(g,review)}<section class="page" aria-live="polite">${screen==='end'?ending(g):title+(review?outcome(g,rec):question(g))}</section></div>`;
+}
+function question(g){
+  const [title,text,opts]=g.event;
+  const old=memories(g);
+  const echo=old?`<div class="flash"><b>${g.n===19?'交到你手中':old.age+' 岁的回音'}</b>${esc(old.echo)}</div>`:'';
+  return `${echo}<h2>${esc(title)}</h2><p class="bodytext">${esc(text)}</p><div class="choices">${opts.map((o,i)=>
+    `<button class="pick" data-act="option" data-i="${i}" ${o[4]?'disabled':''}><span class="letter">${'ABC'[i]}</span><span class="opt"><strong>${esc(o[0])}</strong>${effect(o[2],o[4])}</span>${icon('go')}</button>`).join('')}</div>
+    <div class="tail">${g.n?`<button data-act="undo" class="textlink">${icon('time')}回到上次选择</button>`:'<span class="note">从第一封信开始，写下你的选择。</span>'}<button class="textlink" data-act="ledger">${icon('book')}家庭账本</button></div>`;
+}
+function outcome(g,r){
+  const gift=r.age===65,fin=!g.event;
+  const next=fin?'翻开结局':gift?'接过下一代的人生':`前往 ${g.year} 年`;
+  return `<div class="kicker">${esc(r.title)}</div><h2>${esc(r.choice)}</h2><div class="outcome"><p>${esc(r.text)}</p></div>${effect(r.delta)}
+    <p style="margin-top:16px" class="note">${fin?'两代人的故事已写完。':gift?`小满将带着${giftTypes[g.gift]}和 ${money(g.stats[0])} 开始自己的故事。`:`接下来的 ${g.year-r.year} 年，扣除生活开支后又攒下 ${money(r.income)}。`}</p>
+    <div class="tail"><button class="textlink" data-act="undo">${icon('time')}换个决定</button><button class="primary" data-act="next">${next}${icon('next')}</button></div>`;
+}
+function reply(g){
+  const r=g.records[0].pick;
+  return [ `你做过${g.records[6].role}，后来成了${g.parent.role}。我最记得的，却是十岁那年你决定${g.records[1].choice}。`,
+    `交给小满${giftTypes[g.gift]}之后，我还存了 ${money(g.parent.stats[0])}。那只小铁盒已经装不下了。`,
+    `阿禾还在，小满会来。${g.kin===0?'小秋也总记得在碗边摆上两颗花生。':'六岁那张画，得再添几把椅子了。'}` ][r];
+}
+function ending(g){
+  const e=finish(g);
+  return `<span class="kicker">写给六岁的${esc(g.setup.name)} · ${g.setup.year} 年生</span><h2>${e.title}</h2>
+  <div class="outcome"><p>${esc(reply(g))}<br>${e.text}</p></div><p class="bodytext">${esc(g.records.at(-1).choice)}${esc(g.records.at(-1).text)}${esc(e.after)}</p>
+  <p class="note" style="margin-top:14px">传下${giftTypes[g.gift]} · 小满成为${g.role} · 已收入人生档案</p>
+  <div class="tail"><button class="minor" data-act="export">${icon('save')}保存年表</button><button class="primary" data-act="home">再活一次 ${icon('next')}</button></div>
+  <div class="tail"><button data-act="history" class="textlink">${icon('time')}回到任意一年，改写结局</button></div>`;
+}
+function logHtml(g,canRewind){
+  return `<p>${esc(g.setup.name)} · ${g.setup.year} 年 · ${regionName(g.region)} · ${households[g.setup.family][0]}</p>`+g.records.map((r,i)=>`<div class="diary"><h3>${r.year} 年　${r.child?'小满 ':''}${r.age} 岁</h3><b>${esc(r.choice)}</b><p>${esc(r.text)}</p>${effect(r.delta)}<div class="spread"><span class="note">结余 ${money(r.after[0])}</span>${canRewind?`<button class="textlink" data-act="rewind" data-i="${i}">回到这一年</button>`:''}</div></div>`).join('')+(g.n?'':'还没有做出第一个决定。');
+}
+function journal(){
+  popup('人生年表',logHtml(current,true)+`<button class="minor" data-act="export">${icon('save')}保存年表</button>`);
+}
+function downloadLog(g){
+  const text=[`中国人生模拟器 · ${g.setup.name}的人生`,`${g.setup.year} 年生于${regionName(g.region)} · ${households[g.setup.family][0]}`,
+    ...g.records.map(r=>`${r.year} 年 · ${r.child?'小满 ':''}${r.age} 岁 · ${r.title}\n${r.choice}\n${r.text}\n${r.role}　积蓄 ${money(r.after[0])}`),
+    ...(!g.event?[finish(g).title,reply(g),finish(g).text,finish(g).after]:[])].join('\n\n');
+  const url=URL.createObjectURL(new Blob(['\uFEFF',text],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=`人生年表-${g.setup.year}-${g.region[1]}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+function openLibrary(){
+  const old=library.map(({setup,history},i)=>{
+    const g=gameAt(setup,history);
+    return `<button class="pick" data-act="old" data-i="${i}"><span class="opt"><strong>${finish(g).title}</strong><span class="note">${esc(setup.name)} · ${setup.year} · ${g.region[1]} · ${giftTypes[g.gift]}</span></span>${icon('go')}</button>`;
+  }).join('');
+  popup('人生档案',`<p>自动保存最近 12 段完整人生，同一开局的不同选择可以分别保留。</p>${current?.event?`<button class="resume" data-act="resume"><span>${esc(current.setup.name)} · ${current.year} 年</span><b>继续人生 →</b></button>`:''}${old?`<div class="choices">${old}</div>`:'<p>完成两代人的故事后，回信会收在这里。</p>'}`);
+}
+function undo(index){
+  current=gameAt(current.setup,current.history.slice(0,index));
+  persist();show('event');
+}
+function ledger(){
+  const g=current;
+  popup('家庭账本',`<h3>${g.role} · ${g.region[1]}</h3><p>目前积蓄 ${money(g.stats[0])}，${pay(g)>0?'月收入约 '+money(pay(g)):'尚无固定收入'}。${g.home?'有自住房，每年能省下房租。':''}</p><p>成年前会收到零花钱。工作后，每次跨年会按职业、能力和精力自动攒钱，住房和家庭选择会改变结余。精力随时间恢复，过于疲惫会影响收入。所有数值仅是虚构的游戏设定。</p>`+
+  g.records.slice(-6).reverse().map(r=>`<div class="diary"><b>${r.year} 年　${esc(r.choice)}</b>${effect(r.delta)}<span class="note">${r.income?'至下一阶段净存 '+money(r.income):'当时积蓄 '+money(r.after[0])}</span></div>`).join(''));
+}
+function about(){
+  popup('玩法与说明',`<h3>如果人生可以重来</h3><p>挑一个年代和出生地。家庭随机，每局 21 个决定，从六岁走到六十五岁，再由小满接过下一段人生。能力、家庭开支和职业会改变以后的选择。</p>
+  <h3>同一个地方，也有不同的际遇</h3><p>13、26、42 岁抽取家乡事件，30 岁还有一封意外来信。佛山、苏州、武汉、兰州、宜宾和哈尔滨有专属故事。其他地区共享情节，根据省级风物和本地职业变化。</p>
+  <h3>想换个决定？</h3><p>打开年表回到任一节点。已遇到的随机情节沿用原抽签，职业与关系的变化仍会影响未来。重新开局才会重新抽取出身和际遇。进度仅保存在当前浏览器，下载年表可保存文字纪念。</p>
+  <h3>关于这座虚构的老街</h3><p>本篇是一则架空故事。渡口街、工资、房价、交通和未来情节均为虚构。各年代沿用同一套地名，所有地方统一使用游戏币 ¥。</p>
+  <p class="note">地名来自 <a href="https://github.com/nbsetsail/real-china-division" target="_blank" rel="noopener noreferrer">nbsetsail 中国行政区划数据集</a>（2026-09-11，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>），已筛选、简化省名并补充台湾地区市名。</p>`);
+}
+function choose(i){
+  play(current,i);
+  if(!current.event){
+    const run=pack(current);
+    library=[run,...library.filter(x=>x.setup.seed!==run.setup.seed||x.history.join()!=run.history.join())].slice(0,12);
+  }
+  persist();show('after');
+}
+function ask(title,text,action,i=''){
+  popup(title,`<p>${text}</p><div class="tail"><button class="minor" data-act="close">取消</button><button class="primary" data-act="${action}" data-i="${i}">确定</button></div>`);
+}
+const actions={
+  home:()=>show('home'),about,close,town:openCities,library:openLibrary,history:journal,ledger,begin,
+  roll:()=>{$('name').value=nameDraft=familyNames[randInt(familyNames.length)]},
+  year:i=>{chosenYear=+i;updateBirth();document.querySelector('.picked').focus({preventScroll:true})},
+  choose:i=>{chosenCity=i;close();updateBirth()},
+  anyplace:()=>{chosenCity='';close();updateBirth()},
+  new:()=>current?.event?ask('开启新人生？','这会替换正在进行的人生，已经完结的档案会保留。','begin'):begin(),
+  option:i=>choose(+i),next:()=>show(current.event?'event':'end'),resume:()=>show(current.event?'event':'end'),
+  undo:()=>undo(current.n-1),
+  rewind:i=>ask('回到 '+current.records[+i].year+' 年？','从这次选择重新开始。后面的进度会被替换，已经归档的结局不受影响。','goBack',i),
+  goBack:i=>undo(+i),
+  export:()=>downloadLog(current),oldExport:i=>downloadLog(restore(library[+i])),
+  old:i=>{const g=restore(library[+i]);popup(finish(g).title,`<p>${esc(reply(g))}${finish(g).text}</p><p>${finish(g).after}</p><div class="row"><button class="minor" data-act="library">返回档案</button><button class="minor" data-act="oldExport" data-i="${i}">保存年表</button></div>`+logHtml(g,false))}
+};
+document.addEventListener('click',e=>{
+  const button=e.target.closest('button[data-act]');
+  if(button&&!button.disabled)actions[button.dataset.act](button.dataset.i);
+});
+box.addEventListener('click',e=>{if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});
+loadGame();show('home');
+
+</script>
+</body></html>
